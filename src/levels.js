@@ -12,6 +12,59 @@
 
 export const LEVELS = [
   {
+    id: 0,
+    isTutorial: true,
+    name: 'Trilha de Treino',
+    subtitle: 'Tutorial • Aprenda a Jogar!',
+    theme: 'forest',
+    storyAfter: null,
+    width: 2250,
+    spawn: { x: 80, y: 390 },
+    goal: { x: 2040, y: 372, label: 'Semente de Treino' },
+    // Continuous safe ground (zero pits!) so 5-8yo kids learn without frustration
+    platforms: [
+      { x: 0, y: 460, w: 2250, h: 120, style: 'grass' },
+      // Gentle jump practice platform
+      { x: 460, y: 382, w: 175, h: 28, style: 'wood' },
+      // Bonus ledge next to the breakable rock
+      { x: 965, y: 330, w: 155, h: 28, style: 'wood' }
+    ],
+    // 1 breakable rock to teach Girl Power (Lulu Gato Selvagem / Lala Grito Super Sônico)
+    breakables: [
+      { id: 'tut_b1', x: 1120, y: 310, w: 68, h: 150, kind: 'rock', hint: 'girl' }
+    ],
+    // 1 tall wall to teach Pet Power (Mackenzie Super Salto / Baco Atravessar Paredes)
+    tallWalls: [
+      { id: 'tut_w1', x: 1620, y: 245, w: 84, h: 215, kind: 'stone', hint: 'pet' }
+    ],
+    // Friendly mushroom bounce + sonic flower demo
+    springs: [
+      { x: 740, y: 432, w: 46, h: 28, kind: 'mushroom', active: true },
+      { x: 990, y: 432, w: 46, h: 28, kind: 'sonicFlower', active: false }
+    ],
+    movingPlatforms: [],
+    critters: [],
+    collectibles: [
+      // Move practice berries
+      { x: 245, y: 415, kind: 'berry' },
+      { x: 350, y: 415, kind: 'berry' },
+      // Jump practice star on wooden platform
+      { x: 548, y: 336, kind: 'star' },
+      // Mushroom bounce practice star
+      { x: 763, y: 310, kind: 'star' },
+      // Girl power bonus star
+      { x: 1042, y: 284, kind: 'star' },
+      // Path to pet wall
+      { x: 1380, y: 415, kind: 'berry' },
+      // Bonus on top (Mackenzie) & inside (Baco) the tall wall!
+      { x: 1662, y: 195, kind: 'star' },
+      { x: 1662, y: 405, kind: 'star' },
+      // Celebration berry right before the goal
+      { x: 1885, y: 415, kind: 'berry' }
+    ]
+  },
+
+  {
     id: 1,
     name: 'Floresta dos Morangos',
     subtitle: 'Fase 1 • Dia Ensolarado',

@@ -119,7 +119,11 @@ export class PlatformerEngine {
     };
 
     this.cameraX = 0;
+    this.tutorialStep = levelData.isTutorial ? 'move' : null;
     this.notifyHud();
+    if (this.callbacks.onTutorialStep) {
+      this.callbacks.onTutorialStep(this.tutorialStep, this.girlId, this.petId);
+    }
   }
 
   start() {
@@ -163,9 +167,14 @@ export class PlatformerEngine {
     if (!this.level || this.levelWon) return;
     const p = this.player;
     if (p.girlUses <= 0) {
-      sound.playEmptyPower();
-      this.spawnText(p.x + p.w / 2, p.y - 16, `Poder já usado ${GIRLS[p.girlId].powerUses}x! 🔄`, '#f87171');
-      return;
+      if (this.level.isTutorial && this.level.breakables.some((b) => !b.broken)) {
+        p.girlUses = 1;
+        this.spawnText(p.x + p.w / 2, p.y - 42, 'Recarga de treino! ✨', '#4ade80');
+      } else {
+        sound.playEmptyPower();
+        this.spawnText(p.x + p.w / 2, p.y - 16, `Poder já usado ${GIRLS[p.girlId].powerUses}x! 🔄`, '#f87171');
+        return;
+      }
     }
     if (p.girlId === 'lulu' && p.wildCatTimer > 0.5) {
       // Already in Wild Cat mode, don't waste second charge accidentally!
@@ -200,9 +209,15 @@ export class PlatformerEngine {
     if (!this.level || this.levelWon) return;
     const p = this.player;
     if (p.petUses <= 0) {
-      sound.playEmptyPower();
-      this.spawnText(p.x + p.w / 2, p.y - 16, `Bichinho já ajudou ${PETS[this.petId].powerUses}x! 🔄`, '#f87171');
-      return;
+      const wall = this.level.tallWalls[0];
+      if (this.level.isTutorial && wall && p.x < wall.x + wall.w) {
+        p.petUses = 1;
+        this.spawnText(p.x + p.w / 2, p.y - 42, 'Recarga de treino! ✨', '#4ade80');
+      } else {
+        sound.playEmptyPower();
+        this.spawnText(p.x + p.w / 2, p.y - 16, `Bichinho já ajudou ${PETS[this.petId].powerUses}x! 🔄`, '#f87171');
+        return;
+      }
     }
     if (p.bacoPhaseTimer > 0 || p.mackenzieBoostTimer > 0.4) {
       return; // Avoid accidental double-tap
@@ -326,6 +341,7 @@ export class PlatformerEngine {
     if (this.callbacks.onHudUpdate && this.player && this.level) {
       this.callbacks.onHudUpdate({
         levelId: this.level.id,
+        isTutorial: Boolean(this.level.isTutorial),
         levelName: this.level.name,
         girlId: this.girlId,
         petId: this.petId,
@@ -681,6 +697,7 @@ export class PlatformerEngine {
           if (this.callbacks.onLevelComplete) {
             this.callbacks.onLevelComplete({
               levelId: this.level.id,
+              isTutorial: Boolean(this.level.isTutorial),
               score: p.score,
               totalCollectibles: p.totalCollectibles,
               storyAfter: this.level.storyAfter
@@ -690,7 +707,25 @@ export class PlatformerEngine {
       }
     }
 
-    // 11. Particles & floating texts
+    // 11. Interactive Tutorial step tracking
+    if (this.level.isTutorial && !this.levelWon) {
+      const rock = this.level.breakables[0];
+      const wall = this.level.tallWalls[0];
+      let nextStep = 'move';
+      if (wall && p.x >= wall.x + wall.w - 6) nextStep = 'goal';
+      else if (rock && rock.broken) nextStep = 'petPower';
+      else if (p.x >= 840) nextStep = 'girlPower';
+      else if (p.x >= 355) nextStep = 'jump';
+
+      if (nextStep !== this.tutorialStep) {
+        this.tutorialStep = nextStep;
+        if (this.callbacks.onTutorialStep) {
+          this.callbacks.onTutorialStep(nextStep, this.girlId, this.petId);
+        }
+      }
+    }
+
+    // 12. Particles & floating texts
     for (let i = this.particles.length - 1; i >= 0; i--) {
       const pt = this.particles[i];
       pt.x += pt.vx * dt;
