@@ -22,7 +22,10 @@ html, body {
   padding: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
   font-family: var(--font-body);
   background: #133c2e;
   color: var(--ink);
@@ -32,10 +35,74 @@ html, body {
   position: relative;
   width: 100%;
   height: 100%;
+  height: 100dvh;
 }
 
 .hidden {
   display: none !important;
+}
+
+/* --- MOBILE PORTRAIT ROTATE OVERLAY --- */
+.rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: radial-gradient(circle at center, #1c5e47, #0f2920);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.rotate-card {
+  background: var(--cream);
+  border: 5px solid #fde047;
+  border-radius: 30px;
+  padding: 28px 24px;
+  max-width: 340px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.rotate-icon {
+  font-size: 3.4rem;
+  display: inline-block;
+  margin-bottom: 6px;
+  animation: tiltPhone 2s ease-in-out infinite;
+}
+
+@keyframes tiltPhone {
+  0%, 20% { transform: rotate(0deg); }
+  55%, 80% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.rotate-avatar {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 4px auto 12px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 4px solid #9b6bff;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+}
+
+.rotate-card h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: #6d28d9;
+}
+
+.rotate-card p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #475569;
 }
 
 .screen {
@@ -44,7 +111,7 @@ html, body {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 14px;
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
 }
 
 .screen.active {
@@ -683,7 +750,7 @@ html, body {
   padding: 4px 4px 6px;
 }
 
-.dpad-group, .action-group {
+.dpad-group, .action-group, .power-group {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -856,37 +923,377 @@ html, body {
   flex-wrap: wrap;
 }
 
-/* --- RESPONSIVE FOR TABLETS & PHONES --- */
-@media (max-width: 860px) {
+/* --- RESPONSIVE: TABLET (PRIMARY PWA TARGET) & TOUCH DEVICES --- */
+@media (pointer: coarse), (max-width: 1180px) {
   .keyboard-hint {
     display: none;
-  }
-  .select-columns {
-    grid-template-columns: 1fr;
-  }
-  .story-body {
-    flex-direction: column;
-    text-align: center;
-  }
-  .story-portrait-wrap img {
-    width: 120px;
-    height: 120px;
   }
   .ctrl-power kbd {
     display: none;
   }
+  .game-shell {
+    max-width: 100%;
+  }
+  #screen-game {
+    padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+  .controls-bar {
+    padding: 4px 6px 4px;
+  }
+  .ctrl-move {
+    width: 76px;
+    height: 68px;
+    font-size: 1.9rem;
+    border-radius: 22px;
+  }
+  .ctrl-jump {
+    height: 70px;
+    padding: 0 24px;
+    font-size: 1.3rem;
+    border-radius: 24px;
+  }
+  .ctrl-power {
+    height: 68px;
+    padding: 6px 14px 6px 8px;
+    border-radius: 22px;
+  }
+  .ctrl-power img {
+    width: 48px;
+    height: 48px;
+  }
+  .hud-btn {
+    width: 46px;
+    height: 46px;
+    font-size: 1.25rem;
+  }
+}
+
+/* Tablet Portrait & Medium Widths */
+@media (max-width: 960px) and (min-height: 541px) {
+  .controls-bar {
+    gap: 8px;
+  }
+  .ctrl-move {
+    width: 68px;
+    height: 64px;
+  }
+  .ctrl-power {
+    height: 64px;
+    padding: 5px 10px 5px 6px;
+  }
+  .ctrl-power img {
+    width: 42px;
+    height: 42px;
+  }
   .ctrl-power .power-label {
+    font-size: 0.82rem;
+  }
+  .ctrl-jump {
+    height: 64px;
+    padding: 0 18px;
+  }
+}
+
+/* --- PHONE PORTRAIT: GUIDE USER TO ROTATE TO LANDSCAPE --- */
+@media (orientation: portrait) and (max-width: 680px) {
+  .rotate-overlay {
+    display: flex;
+  }
+}
+
+/* --- PHONE LANDSCAPE (SHORT HEIGHT <= 540px): FULL-FIT UI & FLOATING CONTROLS --- */
+@media (max-height: 540px) and (orientation: landscape) {
+  .screen {
+    padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+
+  /* Title screen compact fit */
+  .title-card {
+    padding: 12px 18px;
+    border-width: 4px;
+    border-radius: 24px;
+    max-width: 640px;
+    max-height: 96dvh;
+    overflow-y: auto;
+  }
+  .title-badge {
     font-size: 0.8rem;
+    padding: 3px 12px;
+    margin-bottom: 4px;
+  }
+  .game-title span {
+    font-size: 1.95rem;
+  }
+  .game-title small {
+    font-size: 1.15rem;
+  }
+  .title-subtitle {
+    margin: 4px 0 8px;
+    font-size: 0.88rem;
+  }
+  .cast-strip {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .cast-bubble img {
+    width: 50px;
+    height: 50px;
+    border-width: 3px;
+  }
+  .cast-bubble span {
+    font-size: 0.8rem;
+  }
+  .title-actions {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-xl {
+    font-size: 1.05rem;
+    padding: 10px 22px;
+  }
+  .btn {
+    font-size: 0.92rem;
+    padding: 8px 16px;
+  }
+
+  /* Level map compact fit */
+  .modal-panel {
+    padding: 12px 16px;
+    border-width: 4px;
+    border-radius: 22px;
+    max-height: 96dvh;
+  }
+  .panel-header {
+    margin-bottom: 6px;
+  }
+  .panel-header h2 {
+    font-size: 1.2rem;
+  }
+  .level-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .level-tile {
+    padding: 10px;
+    border-width: 3px;
+    border-radius: 16px;
+  }
+  .level-tile .lvl-emoji {
+    font-size: 1.4rem;
+  }
+  .level-tile h3 {
+    font-size: 0.92rem;
+  }
+  .level-tile p {
+    font-size: 0.76rem;
+  }
+
+  /* Story screen compact horizontal fit */
+  .story-book-card {
+    padding: 12px 18px;
+    border-width: 4px;
+    border-radius: 24px;
+    max-height: 96dvh;
+    overflow-y: auto;
+  }
+  .story-top {
+    margin-bottom: 10px;
+  }
+  .story-top h2 {
+    font-size: 1.2rem;
+  }
+  .story-body {
+    flex-direction: row;
+    text-align: left;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .story-portrait-wrap img {
+    width: 96px;
+    height: 96px;
+    border-radius: 18px;
+    border-width: 4px;
+  }
+  .speaker-tag {
+    font-size: 0.85rem;
+    padding: 2px 12px;
+  }
+  .story-dialogue {
+    padding: 12px 14px;
+    min-height: 88px;
+    border-radius: 18px;
+  }
+  .story-dialogue p {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  /* Character select: keep 2 clean columns side by side! */
+  .select-tip {
+    margin: 0 0 8px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
+  .select-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .select-group h3 {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+  .choice-list {
+    gap: 8px;
+  }
+  .choice-card {
+    padding: 7px 10px;
+    gap: 10px;
+    border-width: 3px;
+    border-radius: 16px;
+  }
+  .choice-card img {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+  }
+  .choice-name {
+    font-size: 1rem;
+  }
+  .choice-power {
+    font-size: 0.74rem;
+    padding: 2px 8px;
+    margin: 2px 0;
+  }
+  .choice-desc {
+    font-size: 0.74rem;
+    line-height: 1.2;
+  }
+  .select-footer {
+    margin-top: 10px;
+  }
+
+  /* Gameplay: full-bleed canvas with floating translucent HUD & controls! */
+  #screen-game {
+    padding: 0;
+  }
+  .game-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    gap: 0;
+  }
+  .canvas-stage {
+    position: absolute;
+    inset: 0;
+    background: #133c2e;
+  }
+  #game-canvas {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .hud-bar {
+    position: absolute;
+    top: max(4px, env(safe-area-inset-top));
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    z-index: 5;
+    padding: 0;
+    pointer-events: none;
+  }
+  .hud-left, .hud-right {
+    pointer-events: auto;
+    gap: 6px;
+  }
+  .hud-pill {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+  }
+  .hud-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+  .controls-bar {
+    position: absolute;
+    bottom: max(6px, env(safe-area-inset-bottom));
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+    z-index: 5;
+    padding: 0;
+    pointer-events: none;
+  }
+  .dpad-group, .action-group {
+    pointer-events: auto;
+    gap: 8px;
+  }
+  .power-group {
+    gap: 6px;
+  }
+  .ctrl-btn {
+    opacity: 0.9;
+    border-width: 2.5px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
   }
   .ctrl-move {
     width: 58px;
-    height: 54px;
-  }
-  .ctrl-jump {
-    padding: 0 16px;
-    height: 56px;
+    height: 52px;
+    font-size: 1.5rem;
+    border-radius: 16px;
   }
   .ctrl-power {
+    height: 52px;
+    padding: 4px 8px 4px 5px;
+    border-radius: 16px;
+    gap: 5px;
+  }
+  .ctrl-power img {
+    width: 38px;
+    height: 38px;
+  }
+  .ctrl-power .power-label {
+    display: none;
+  }
+  .power-dots {
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+  }
+  .ctrl-jump {
     height: 56px;
+    padding: 0 16px;
+    font-size: 1rem;
+    border-radius: 18px;
+  }
+  .ctrl-jump span {
+    display: none;
+  }
+
+  /* Win modal compact fit */
+  .win-card {
+    padding: 14px 20px;
+    border-width: 4px;
+    border-radius: 24px;
+  }
+  .win-stars {
+    font-size: 1.9rem;
+    margin-bottom: 2px;
+  }
+  .win-card h2 {
+    font-size: 1.35rem;
+  }
+  .win-card p {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  .win-duo {
+    margin-bottom: 10px;
+  }
+  .win-duo img {
+    width: 58px;
+    height: 58px;
   }
 }

@@ -17,6 +17,16 @@
 </head>
 <body>
   <div id="app">
+    <!-- MOBILE PORTRAIT ORIENTATION GUIDE -->
+    <div id="rotate-overlay" class="rotate-overlay" aria-live="polite">
+      <div class="rotate-card">
+        <div class="rotate-icon" aria-hidden="true">📱</div>
+        <img class="rotate-avatar" src="./assets/characters/lulu.jpg" alt="Lulu" />
+        <h2>Vire o celular de ladinho!</h2>
+        <p>Gire o aparelho para o <strong>modo horizontal</strong> para explorar o Mundo Selvagem com mais espaço!</p>
+      </div>
+    </div>
+
     <!-- 1. TITLE SCREEN -->
     <section id="screen-title" class="screen active">
       <div class="title-backdrop"></div>
@@ -146,6 +156,7 @@
           <div class="hud-right">
             <button id="btn-restart" class="hud-btn" title="Recomeçar fase">🔄</button>
             <button id="btn-switch-duo" class="hud-btn" title="Trocar dupla">🎭</button>
+            <button id="btn-fullscreen" class="hud-btn" title="Tela cheia">⛶</button>
             <button id="btn-mute" class="hud-btn" title="Som">🔊</button>
             <button id="btn-game-home" class="hud-btn" title="Voltar ao início">🏠</button>
           </div>
@@ -166,23 +177,25 @@
           </div>
 
           <div class="action-group">
-            <button id="ctrl-girl-power" class="ctrl-btn ctrl-power" aria-label="Poder da menina">
-              <img id="hud-girl-img" src="./assets/characters/lulu.jpg" alt="" />
-              <div class="power-meta">
-                <span id="hud-girl-power-name" class="power-label">Gato Selvagem</span>
-                <span id="hud-girl-dots" class="power-dots">●●●</span>
-              </div>
-              <kbd>E</kbd>
-            </button>
+            <div class="power-group">
+              <button id="ctrl-girl-power" class="ctrl-btn ctrl-power" aria-label="Poder da menina">
+                <img id="hud-girl-img" src="./assets/characters/lulu.jpg" alt="" />
+                <div class="power-meta">
+                  <span id="hud-girl-power-name" class="power-label">Gato Selvagem</span>
+                  <span id="hud-girl-dots" class="power-dots">●●●</span>
+                </div>
+                <kbd>E</kbd>
+              </button>
 
-            <button id="ctrl-pet-power" class="ctrl-btn ctrl-power ctrl-pet" aria-label="Poder do bichinho">
-              <img id="hud-pet-img" src="./assets/characters/mackenzie.jpg" alt="" />
-              <div class="power-meta">
-                <span id="hud-pet-power-name" class="power-label">Super Salto</span>
-                <span id="hud-pet-dots" class="power-dots">●●●</span>
-              </div>
-              <kbd>Q</kbd>
-            </button>
+              <button id="ctrl-pet-power" class="ctrl-btn ctrl-power ctrl-pet" aria-label="Poder do bichinho">
+                <img id="hud-pet-img" src="./assets/characters/mackenzie.jpg" alt="" />
+                <div class="power-meta">
+                  <span id="hud-pet-power-name" class="power-label">Super Salto</span>
+                  <span id="hud-pet-dots" class="power-dots">●●●</span>
+                </div>
+                <kbd>Q</kbd>
+              </button>
+            </div>
 
             <button id="ctrl-jump" class="ctrl-btn ctrl-jump" aria-label="Pular">⬆️<span>Pular</span></button>
           </div>

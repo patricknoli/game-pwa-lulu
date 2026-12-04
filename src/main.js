@@ -382,24 +382,65 @@ document.getElementById('btn-title-mute').addEventListener('click', () => {
   syncMuteButtons();
 });
 
-// --- KEYBOARD & TOUCH/POINTER CONTROLS ---
+// Fullscreen button (great for Android tablets & phones!)
+const btnFullscreen = document.getElementById('btn-fullscreen');
+if (btnFullscreen) {
+  const canFullscreen = Boolean(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  if (!canFullscreen) {
+    btnFullscreen.classList.add('hidden');
+  } else {
+    btnFullscreen.addEventListener('click', async () => {
+      sound.playClick();
+      try {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+          await req.call(document.documentElement);
+          if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock('landscape').catch(() => {});
+          }
+        } else {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) await exit.call(document);
+        }
+      } catch {
+        // Ignore if blocked by browser policy
+      }
+    });
+  }
+}
+
+// --- KEYBOARD & MULTI-TOUCH POINTER CONTROLS ---
 function bindHoldButton(id, action) {
   const el = document.getElementById(id);
+  const activePointers = new Set();
+
   const down = (e) => {
     e.preventDefault();
     sound.ensureContext();
+    activePointers.add(e.pointerId);
+    try { el.setPointerCapture(e.pointerId); } catch {}
     el.classList.add('pressed');
     engine.setInput(action, true);
   };
-  const up = (e) => {
-    e.preventDefault();
-    el.classList.remove('pressed');
-    engine.setInput(action, false);
+
+  const release = (e) => {
+    if (e && e.pointerId !== undefined) {
+      activePointers.delete(e.pointerId);
+    } else {
+      activePointers.clear();
+    }
+    if (activePointers.size === 0) {
+      el.classList.remove('pressed');
+      engine.setInput(action, false);
+    }
   };
+
   el.addEventListener('pointerdown', down);
-  el.addEventListener('pointerup', up);
-  el.addEventListener('pointerleave', up);
-  el.addEventListener('pointercancel', up);
+  el.addEventListener('pointerup', release);
+  el.addEventListener('pointercancel', release);
+  el.addEventListener('lostpointercapture', release);
+  el.addEventListener('contextmenu', (e) => e.preventDefault());
+  window.addEventListener('blur', () => release());
 }
 
 bindHoldButton('ctrl-left', 'left');
