@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
 const PORT = Number(process.env.PORT) || 4173;
 
 const MIME_TYPES = {
@@ -24,10 +25,16 @@ const MIME_TYPES = {
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
   const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
-  let filePath = path.join(__dirname, safePath === '/' || safePath === '\\' ? 'index.html' : safePath);
+  const requested = path.join(ROOT_DIR, safePath === '/' || safePath === '\\' ? 'index.html' : safePath);
 
+  let filePath = requested;
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    filePath = path.join(__dirname, 'index.html');
+    if (path.extname(safePath)) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Arquivo não encontrado.');
+      return;
+    }
+    filePath = path.join(ROOT_DIR, 'index.html');
   }
 
   const ext = path.extname(filePath).toLowerCase();
@@ -41,7 +48,7 @@ const server = http.createServer((req, res) => {
     }
     res.writeHead(200, {
       'Content-Type': contentType,
-      'Cache-Control': ext === '.html' || ext === '.js' ? 'no-cache' : 'public, max-age=3600'
+      'Cache-Control': ext === '.html' || ext === '.js' || ext === '.css' ? 'no-cache' : 'public, max-age=3600'
     });
     res.end(content);
   });

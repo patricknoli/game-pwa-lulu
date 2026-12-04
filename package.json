@@ -4,6 +4,6 @@
   "description": "Lulu no Mundo Selvagem - Jogo PWA de plataforma e história para crianças de 5 a 8 anos",
   "type": "module",
   "scripts": {
-    "start": "node server.mjs"
+    "start": "node scripts/dev-server.mjs"
   }
 }
