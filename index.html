@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2f855a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Lulu no Mundo Selvagem</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 1. TITLE SCREEN -->
+    <section id="screen-title" class="screen active">
+      <div class="title-backdrop"></div>
+      <div class="title-card">
+        <div class="title-badge">✨ Aventura Mágica ✨</div>
+        <h1 class="game-title">
+          <span>Lulu</span>
+          <small>no Mundo Selvagem</small>
+        </h1>
+        <p class="title-subtitle">
+          Escolha uma menina e um bichinho para explorar a floresta mágica!
+        </p>
+
+        <div class="cast-strip" aria-label="Personagens principais">
+          <div class="cast-bubble" style="--ring:#9b6bff">
+            <img src="./assets/characters/lulu.jpg" alt="Lulu" />
+            <span>Lulu</span>
+          </div>
+          <div class="cast-bubble" style="--ring:#f472b6">
+            <img src="./assets/characters/lala.jpg" alt="Lala" />
+            <span>Lala</span>
+          </div>
+          <div class="cast-bubble" style="--ring:#38bdf8">
+            <img src="./assets/characters/mackenzie.jpg" alt="Mackenzie" />
+            <span>Mackenzie</span>
+          </div>
+          <div class="cast-bubble" style="--ring:#fb923c">
+            <img src="./assets/characters/baco.jpg" alt="Baco" />
+            <span>Baco</span>
+          </div>
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-play" class="btn btn-primary btn-xl">▶ Jogar Aventura</button>
+          <div class="title-sub-actions">
+            <button id="btn-levels" class="btn btn-secondary">🗺️ Fases</button>
+            <button id="btn-install" class="btn btn-accent hidden">📲 Instalar App</button>
+            <button id="btn-title-mute" class="btn btn-icon-pill" title="Som">🔊 Som</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LEVEL SELECT SCREEN -->
+    <section id="screen-levels" class="screen">
+      <div class="modal-panel levels-panel">
+        <div class="panel-header">
+          <h2>🗺️ Mapa do Mundo Selvagem</h2>
+          <button id="btn-levels-back" class="btn btn-ghost">⬅ Voltar</button>
+        </div>
+        <div id="level-grid" class="level-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. STORYBOOK SCREEN (between levels!) -->
+    <section id="screen-story" class="screen">
+      <div id="story-bg" class="story-bg"></div>
+      <div class="story-book-card">
+        <div class="story-top">
+          <button id="btn-story-home" class="btn btn-ghost btn-sm" title="Voltar ao início">🏠 Início</button>
+          <div class="story-heading">
+            <span id="story-chapter" class="pill-badge">Capítulo 1</span>
+            <h2 id="story-title">A Bússola Brilhante</h2>
+          </div>
+          <button id="btn-story-speak" class="btn btn-ghost btn-sm" title="Ouvir historinha">🔊 Ouvir</button>
+        </div>
+
+        <div class="story-body">
+          <div class="story-portrait-wrap">
+            <img id="story-portrait" src="./assets/characters/lulu.jpg" alt="Personagem" />
+            <div id="story-speaker" class="speaker-tag">Lulu</div>
+          </div>
+          <div class="story-dialogue">
+            <p id="story-text"></p>
+          </div>
+        </div>
+
+        <div class="story-footer">
+          <div id="story-dots" class="story-dots"></div>
+          <div class="story-nav">
+            <button id="btn-story-skip" class="btn btn-ghost btn-sm">Pular</button>
+            <button id="btn-story-next" class="btn btn-primary">Próximo ➜</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CHARACTER & PET SELECT SCREEN -->
+    <section id="screen-select" class="screen">
+      <div class="modal-panel select-panel">
+        <div class="panel-header">
+          <div>
+            <span id="select-level-badge" class="pill-badge">Fase 1</span>
+            <h2 id="select-level-name">Floresta dos Morangos</h2>
+          </div>
+          <button id="btn-select-home" class="btn btn-ghost">🏠 Início</button>
+        </div>
+
+        <p class="select-tip">Escolha <strong>1 Menina</strong> e <strong>1 Bichinho</strong> — cada poder pode ser usado <strong>3 vezes</strong> na fase!</p>
+
+        <div class="select-columns">
+          <div class="select-group">
+            <h3>👧 1. Escolha a Menina</h3>
+            <div id="girl-cards" class="choice-list"></div>
+          </div>
+          <div class="select-group">
+            <h3>🐾 2. Escolha o Bichinho</h3>
+            <div id="pet-cards" class="choice-list"></div>
+          </div>
+        </div>
+
+        <div class="select-footer">
+          <button id="btn-start-level" class="btn btn-primary btn-xl">🚀 Começar Fase!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GAMEPLAY SCREEN -->
+    <section id="screen-game" class="screen">
+      <div class="game-shell">
+        <header class="hud-bar">
+          <div class="hud-left">
+            <span id="hud-level" class="hud-pill">Fase 1</span>
+            <span id="hud-score" class="hud-pill hud-score">🍓 0 / 12</span>
+            <span id="hud-wildcat" class="hud-pill hud-wildcat hidden">🐾 Gato Selvagem!</span>
+          </div>
+          <div class="hud-right">
+            <button id="btn-restart" class="hud-btn" title="Recomeçar fase">🔄</button>
+            <button id="btn-switch-duo" class="hud-btn" title="Trocar dupla">🎭</button>
+            <button id="btn-mute" class="hud-btn" title="Som">🔊</button>
+            <button id="btn-game-home" class="hud-btn" title="Voltar ao início">🏠</button>
+          </div>
+        </header>
+
+        <div class="canvas-stage">
+          <canvas id="game-canvas" width="960" height="540" aria-label="Tela do jogo Lulu no Mundo Selvagem"></canvas>
+        </div>
+
+        <footer class="controls-bar">
+          <div class="dpad-group">
+            <button id="ctrl-left" class="ctrl-btn ctrl-move" aria-label="Andar para esquerda">⬅️</button>
+            <button id="ctrl-right" class="ctrl-btn ctrl-move" aria-label="Andar para direita">➡️</button>
+          </div>
+
+          <div class="keyboard-hint">
+            <span>Teclado: ⬅️ ➡️ andar • Espaço pular • <strong>E</strong> poder menina • <strong>Q</strong> chamar bichinho</span>
+          </div>
+
+          <div class="action-group">
+            <button id="ctrl-girl-power" class="ctrl-btn ctrl-power" aria-label="Poder da menina">
+              <img id="hud-girl-img" src="./assets/characters/lulu.jpg" alt="" />
+              <div class="power-meta">
+                <span id="hud-girl-power-name" class="power-label">Gato Selvagem</span>
+                <span id="hud-girl-dots" class="power-dots">●●●</span>
+              </div>
+              <kbd>E</kbd>
+            </button>
+
+            <button id="ctrl-pet-power" class="ctrl-btn ctrl-power ctrl-pet" aria-label="Poder do bichinho">
+              <img id="hud-pet-img" src="./assets/characters/mackenzie.jpg" alt="" />
+              <div class="power-meta">
+                <span id="hud-pet-power-name" class="power-label">Super Salto</span>
+                <span id="hud-pet-dots" class="power-dots">●●●</span>
+              </div>
+              <kbd>Q</kbd>
+            </button>
+
+            <button id="ctrl-jump" class="ctrl-btn ctrl-jump" aria-label="Pular">⬆️<span>Pular</span></button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- 6. LEVEL COMPLETE OVERLAY -->
+    <div id="overlay-win" class="overlay hidden">
+      <div class="win-card">
+        <div class="win-stars" id="win-stars">⭐⭐⭐</div>
+        <h2>Ebaaa! Fase Concluída!</h2>
+        <p id="win-summary">Você pegou a Semente de Luz!</p>
+        <div class="win-duo">
+          <img id="win-girl-img" src="./assets/characters/lulu.jpg" alt="Menina" />
+          <span class="win-plus">+</span>
+          <img id="win-pet-img" src="./assets/characters/mackenzie.jpg" alt="Bichinho" />
+        </div>
+        <div class="win-actions">
+          <button id="btn-win-replay" class="btn btn-secondary">🔄 Jogar de Novo</button>
+          <button id="btn-win-next" class="btn btn-primary btn-lg">📖 Ver Historinha ➜</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

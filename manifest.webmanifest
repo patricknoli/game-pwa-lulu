@@ -1,0 +1,27 @@
+{
+  "name": "Lulu no Mundo Selvagem",
+  "short_name": "Lulu Selvagem",
+  "description": "Uma aventura mágica de plataforma e historinhas com Lulu, Lala, Mackenzie e Baco!",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1c4d3e",
+  "theme_color": "#2f855a",
+  "categories": ["games", "kids", "entertainment"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
