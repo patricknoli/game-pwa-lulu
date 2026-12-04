@@ -14,7 +14,14 @@
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
   user-select: none;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
 }
 
 html, body {
@@ -650,6 +657,7 @@ html, body {
 #screen-game {
   padding: 8px;
   background: linear-gradient(180deg, #0f2920, #164e3b);
+  touch-action: none;
 }
 
 .game-shell {
@@ -775,7 +783,16 @@ html, body {
   gap: 8px;
   box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3);
   transition: transform 0.08s ease;
-  touch-action: manipulation;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ctrl-btn * {
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .ctrl-btn:active, .ctrl-btn.pressed {

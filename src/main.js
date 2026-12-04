@@ -409,55 +409,94 @@ if (btnFullscreen) {
   }
 }
 
-// --- KEYBOARD & MULTI-TOUCH POINTER CONTROLS ---
+// Prevent iOS Safari text-selection / magnifying glass / pinch-zoom while playing
+screens.game.addEventListener('selectstart', (e) => e.preventDefault());
+screens.game.addEventListener('contextmenu', (e) => e.preventDefault());
+canvas.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+
+// --- KEYBOARD & MULTI-TOUCH CONTROLS (iOS Safari + Android + Desktop) ---
 function bindHoldButton(id, action) {
   const el = document.getElementById(id);
-  const activePointers = new Set();
+  const activeTouches = new Set();
+  let mouseDown = false;
 
-  const down = (e) => {
+  const updateState = () => {
+    const active = activeTouches.size > 0 || mouseDown;
+    el.classList.toggle('pressed', active);
+    engine.setInput(action, active);
+  };
+
+  // Dedicated Touch events with { passive: false } completely stop iOS Safari long-press text selection!
+  el.addEventListener('touchstart', (e) => {
     e.preventDefault();
     sound.ensureContext();
-    activePointers.add(e.pointerId);
-    try { el.setPointerCapture(e.pointerId); } catch {}
-    el.classList.add('pressed');
-    engine.setInput(action, true);
-  };
+    for (const t of e.changedTouches) activeTouches.add(t.identifier);
+    updateState();
+  }, { passive: false });
 
-  const release = (e) => {
-    if (e && e.pointerId !== undefined) {
-      activePointers.delete(e.pointerId);
-    } else {
-      activePointers.clear();
-    }
-    if (activePointers.size === 0) {
-      el.classList.remove('pressed');
-      engine.setInput(action, false);
-    }
+  const endTouch = (e) => {
+    e.preventDefault();
+    for (const t of e.changedTouches) activeTouches.delete(t.identifier);
+    updateState();
   };
+  el.addEventListener('touchend', endTouch, { passive: false });
+  el.addEventListener('touchcancel', endTouch, { passive: false });
 
-  el.addEventListener('pointerdown', down);
-  el.addEventListener('pointerup', release);
-  el.addEventListener('pointercancel', release);
-  el.addEventListener('lostpointercapture', release);
+  // Mouse fallback for desktop click-and-hold
+  el.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    sound.ensureContext();
+    mouseDown = true;
+    updateState();
+  });
+  window.addEventListener('mouseup', () => {
+    if (!mouseDown) return;
+    mouseDown = false;
+    updateState();
+  });
+
   el.addEventListener('contextmenu', (e) => e.preventDefault());
-  window.addEventListener('blur', () => release());
+  window.addEventListener('blur', () => {
+    activeTouches.clear();
+    mouseDown = false;
+    updateState();
+  });
+}
+
+function bindTapButton(id, handler) {
+  const el = document.getElementById(id);
+  let touchHandled = false;
+
+  el.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    touchHandled = true;
+    sound.ensureContext();
+    el.classList.add('pressed');
+    handler();
+    setTimeout(() => el.classList.remove('pressed'), 120);
+  }, { passive: false });
+
+  el.addEventListener('mousedown', (e) => {
+    if (touchHandled) {
+      touchHandled = false;
+      return;
+    }
+    if (e.button !== 0) return;
+    e.preventDefault();
+    sound.ensureContext();
+    handler();
+  });
+
+  el.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 
 bindHoldButton('ctrl-left', 'left');
 bindHoldButton('ctrl-right', 'right');
 bindHoldButton('ctrl-jump', 'jump');
-
-document.getElementById('ctrl-girl-power').addEventListener('pointerdown', (e) => {
-  e.preventDefault();
-  sound.ensureContext();
-  engine.triggerGirlPower();
-});
-
-document.getElementById('ctrl-pet-power').addEventListener('pointerdown', (e) => {
-  e.preventDefault();
-  sound.ensureContext();
-  engine.triggerPetPower();
-});
+bindTapButton('ctrl-girl-power', () => engine.triggerGirlPower());
+bindTapButton('ctrl-pet-power', () => engine.triggerPetPower());
 
 window.addEventListener('keydown', (e) => {
   if (!screens.game.classList.contains('active')) return;
