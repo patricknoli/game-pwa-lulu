@@ -183,6 +183,9 @@ export class PlatformerEngine {
 
     p.girlUses -= 1;
     this.notifyHud();
+    if (this.callbacks.onPowerUsed) {
+      this.callbacks.onPowerUsed('girl', p.girlId);
+    }
 
     if (p.girlId === 'lulu') {
       p.wildCatTimer = 6.8;
@@ -225,6 +228,9 @@ export class PlatformerEngine {
 
     p.petUses -= 1;
     this.notifyHud();
+    if (this.callbacks.onPowerUsed) {
+      this.callbacks.onPowerUsed('pet', this.petId);
+    }
 
     if (this.petId === 'mackenzie') {
       sound.playMackenzie();

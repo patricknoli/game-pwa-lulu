@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lulu-mundo-selvagem-v10';
+const CACHE_NAME = 'lulu-mundo-selvagem-v11';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -11,6 +11,7 @@ const ASSETS_TO_CACHE = [
   './src/levels.js',
   './src/story.js',
   './src/characters.js',
+  './src/cards.js',
   './src/audio.js',
   './assets/world-banner.jpg',
   './assets/icons/icon-192.png',
@@ -20,6 +21,16 @@ const ASSETS_TO_CACHE = [
   './assets/characters/lala.jpg',
   './assets/characters/mackenzie.jpg',
   './assets/characters/baco.jpg',
+  './assets/cards/lulu-gato-selvagem.jpg',
+  './assets/cards/lala-grito-supersonico.jpg',
+  './assets/cards/mackenzie-saltitante.jpg',
+  './assets/cards/baco-magico.jpg',
+  './assets/cards/dupla-felina.jpg',
+  './assets/cards/dupla-do-barulho.jpg',
+  './assets/cards/uniao-faz-a-forca.jpg',
+  './assets/cards/explorador-iniciante.jpg',
+  './assets/cards/festa-dos-morangos.jpg',
+  './assets/cards/guardiao-da-luz.jpg',
   './assets/sprites/lulu.png',
   './assets/sprites/lulu-body.png',
   './assets/sprites/lulu-leg-back.png',

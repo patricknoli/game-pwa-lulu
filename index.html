@@ -27,6 +27,16 @@
       </div>
     </div>
 
+    <!-- NEW CARD UNLOCK TOAST -->
+    <div id="card-unlock-toast" class="card-unlock-toast" aria-live="polite">
+      <img id="card-toast-img" src="./assets/cards/lulu-gato-selvagem.jpg" alt="" />
+      <div class="card-toast-text">
+        <small>✨ NOVO CARD DESBLOQUEADO! ✨</small>
+        <strong id="card-toast-title">Lulu Gato Selvagem</strong>
+        <span id="card-toast-sub">Adicionado à sua Coleção de Cards!</span>
+      </div>
+    </div>
+
     <!-- 1. TITLE SCREEN -->
     <section id="screen-title" class="screen active">
       <div class="title-backdrop"></div>
@@ -63,7 +73,8 @@
           <button id="btn-play" class="btn btn-primary btn-xl">▶ Jogar Aventura</button>
           <div class="title-sub-actions">
             <button id="btn-levels" class="btn btn-secondary">🗺️ Fases</button>
-            <button id="btn-install" class="btn btn-accent hidden">📲 Instalar App</button>
+            <button id="btn-cards" class="btn btn-accent">🃏 Coleção de Cards <span id="title-cards-count" class="cards-count-badge">0/10</span></button>
+            <button id="btn-install" class="btn btn-secondary hidden">📲 Instalar App</button>
             <button id="btn-title-mute" class="btn btn-icon-pill" title="Som">🔊 Som</button>
           </div>
         </div>
@@ -78,6 +89,28 @@
           <button id="btn-levels-back" class="btn btn-ghost">⬅ Voltar</button>
         </div>
         <div id="level-grid" class="level-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2B. COLLECTIBLE CARDS SCREEN -->
+    <section id="screen-cards" class="screen">
+      <div class="modal-panel cards-panel">
+        <div class="panel-header">
+          <div class="cards-title-row">
+            <h2>🃏 Coleção de Cards</h2>
+            <span id="cards-progress-pill" class="pill-badge">⭐ 0 / 10</span>
+          </div>
+          <button id="btn-cards-back" class="btn btn-ghost">⬅ Voltar</button>
+        </div>
+
+        <div class="cards-filter-bar" id="cards-filter-bar">
+          <button type="button" class="btn btn-filter active" data-filter="all">Todos</button>
+          <button type="button" class="btn btn-filter" data-filter="poder">Poderes</button>
+          <button type="button" class="btn btn-filter" data-filter="dupla">Duplas</button>
+          <button type="button" class="btn btn-filter" data-filter="extra">Extras</button>
+        </div>
+
+        <div id="cards-grid" class="cards-grid"></div>
       </div>
     </section>
 
@@ -221,6 +254,42 @@
         <div class="win-actions">
           <button id="btn-win-replay" class="btn btn-secondary">🔄 Jogar de Novo</button>
           <button id="btn-win-next" class="btn btn-primary btn-lg">📖 Ver Historinha ➜</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. 3D CARD INSPECTOR OVERLAY -->
+    <div id="overlay-card" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="card-inspector-wrap">
+        <div class="flip-scene" id="card-flip-scene" title="Toque para virar o card!">
+          <div class="flip-card" id="card-flip-inner">
+            <div class="flip-face flip-front" id="card-modal-front">
+              <div class="card-inner">
+                <div class="card-meta-top">
+                  <span class="card-num" id="card-modal-num">#01</span>
+                  <span class="rarity-tag" id="card-modal-rarity">⭐ Especial</span>
+                </div>
+                <div class="card-art-frame">
+                  <img id="card-modal-img" src="" alt="" />
+                </div>
+                <h3 class="card-title" id="card-modal-title"></h3>
+                <p class="card-unlock-desc" id="card-modal-short"></p>
+              </div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="back-inner">
+                <div class="big-emoji" id="card-modal-emoji">🐾</div>
+                <h3 id="card-modal-back-title"></h3>
+                <p class="back-story" id="card-modal-lore"></p>
+                <div class="back-mission" id="card-modal-mission"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-inspector-actions">
+          <button id="btn-card-flip" class="btn btn-secondary">🔄 Virar Card</button>
+          <button id="btn-card-speak" class="btn btn-accent">🔊 Ouvir</button>
+          <button id="btn-card-close" class="btn btn-primary">✖ Fechar</button>
         </div>
       </div>
     </div>

@@ -1,20 +1,37 @@
 import { GIRLS, PETS, CHARACTER_PORTRAITS } from './characters.js';
 import { LEVELS } from './levels.js';
 import { STORIES } from './story.js';
+import { CARDS, ALL_DUOS, getCardById } from './cards.js';
 import { PlatformerEngine } from './engine.js';
 import { sound } from './audio.js';
 
 const STORAGE_KEY = 'lulu_mundo_selvagem_save_v1';
 
-// Load saved progress safely
+// Load saved progress safely (backwards-compatible with older saves!)
 function loadProgress() {
+  const base = {
+    completedLevels: [],
+    bestScores: {},
+    unlockedCards: [],
+    completedDuos: []
+  };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        ...base,
+        ...parsed,
+        completedLevels: Array.isArray(parsed.completedLevels) ? parsed.completedLevels : [],
+        bestScores: parsed.bestScores && typeof parsed.bestScores === 'object' ? parsed.bestScores : {},
+        unlockedCards: Array.isArray(parsed.unlockedCards) ? parsed.unlockedCards : [],
+        completedDuos: Array.isArray(parsed.completedDuos) ? parsed.completedDuos : []
+      };
+    }
   } catch {
     // Ignore storage errors
   }
-  return { completedLevels: [], bestScores: {} };
+  return base;
 }
 
 function saveProgress(prog) {
@@ -33,6 +50,8 @@ const state = {
   currentStoryKey: 'intro',
   storySlideIndex: 0,
   storyOnFinish: null,
+  cardsFilter: 'all',
+  inspectedCard: null,
   deferredInstallPrompt: null
 };
 
@@ -40,18 +59,21 @@ const state = {
 const screens = {
   title: document.getElementById('screen-title'),
   levels: document.getElementById('screen-levels'),
+  cards: document.getElementById('screen-cards'),
   story: document.getElementById('screen-story'),
   select: document.getElementById('screen-select'),
   game: document.getElementById('screen-game')
 };
 
 const overlayWin = document.getElementById('overlay-win');
+const overlayCard = document.getElementById('overlay-card');
 const canvas = document.getElementById('game-canvas');
 
 const engine = new PlatformerEngine(canvas, {
   onHudUpdate: updateGameHud,
   onLevelComplete: handleLevelComplete,
-  onTutorialStep: handleTutorialStep
+  onTutorialStep: handleTutorialStep,
+  onPowerUsed: handlePowerUsed
 });
 
 const spokenTutorialSteps = new Set();
@@ -368,6 +390,31 @@ function handleLevelComplete(result) {
   }
   const prevBest = state.progress.bestScores[result.levelId] || 0;
   state.progress.bestScores[result.levelId] = Math.max(prevBest, result.score);
+
+  // Track completed duos & check card achievements (each card unlocked only once!)
+  const duoKey = `${state.selectedGirl}+${state.selectedPet}`;
+  if (result.isTutorial) {
+    unlockCard('explorador_iniciante');
+  } else {
+    if (!state.progress.completedDuos.includes(duoKey)) {
+      state.progress.completedDuos.push(duoKey);
+    }
+    if (state.selectedGirl === 'lulu' && state.selectedPet === 'baco') {
+      unlockCard('dupla_felina');
+    }
+    if (state.selectedGirl === 'lala' && state.selectedPet === 'mackenzie') {
+      unlockCard('dupla_do_barulho');
+    }
+    if (ALL_DUOS.every((d) => state.progress.completedDuos.includes(d))) {
+      unlockCard('uniao_faz_a_forca');
+    }
+    if (result.totalCollectibles > 0 && result.score >= result.totalCollectibles) {
+      unlockCard('festa_dos_morangos');
+    }
+    if ([1, 2, 3, 4].every((id) => state.progress.completedLevels.includes(id))) {
+      unlockCard('guardiao_da_luz');
+    }
+  }
   saveProgress(state.progress);
 
   const girl = GIRLS[state.selectedGirl];
@@ -402,6 +449,189 @@ function handleLevelComplete(result) {
 
   overlayWin.classList.remove('hidden');
 }
+
+// --- COLLECTIBLE CARDS SYSTEM (unlock once + toast queue + 3D album!) ---
+const cardToastQueue = [];
+let cardToastBusy = false;
+
+function syncCardsCountUI() {
+  const count = state.progress.unlockedCards.length;
+  const badge = document.getElementById('title-cards-count');
+  if (badge) badge.textContent = `${count}/${CARDS.length}`;
+  const pill = document.getElementById('cards-progress-pill');
+  if (pill) pill.textContent = `⭐ ${count} / ${CARDS.length}`;
+}
+
+function processCardToastQueue() {
+  if (cardToastBusy || cardToastQueue.length === 0) return;
+  cardToastBusy = true;
+  const card = cardToastQueue.shift();
+  const toast = document.getElementById('card-unlock-toast');
+  document.getElementById('card-toast-img').src = card.art;
+  document.getElementById('card-toast-title').textContent = card.name;
+  document.getElementById('card-toast-sub').textContent = 'Adicionado à sua Coleção de Cards!';
+  sound.playCardUnlock();
+  toast.classList.add('show');
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => {
+      cardToastBusy = false;
+      processCardToastQueue();
+    }, 380);
+  }, 3000);
+}
+
+function unlockCard(cardId) {
+  if (state.progress.unlockedCards.includes(cardId)) return false;
+  const card = getCardById(cardId);
+  if (!card) return false;
+  state.progress.unlockedCards.push(cardId);
+  saveProgress(state.progress);
+  syncCardsCountUI();
+  cardToastQueue.push(card);
+  processCardToastQueue();
+  return true;
+}
+
+function handlePowerUsed(role, id) {
+  if (role === 'girl' && id === 'lulu') unlockCard('lulu_gato_selvagem');
+  if (role === 'girl' && id === 'lala') unlockCard('lala_grito_supersonico');
+  if (role === 'pet' && id === 'mackenzie') unlockCard('mackenzie_saltitante');
+  if (role === 'pet' && id === 'baco') unlockCard('baco_magico');
+}
+
+function openCardsAlbum() {
+  syncCardsCountUI();
+  renderCardsGrid();
+  showScreen('cards');
+}
+
+function renderCardsGrid() {
+  const grid = document.getElementById('cards-grid');
+  grid.innerHTML = '';
+  const list = CARDS.filter((c) => state.cardsFilter === 'all' || c.category === state.cardsFilter);
+
+  list.forEach((card) => {
+    const isUnlocked = state.progress.unlockedCards.includes(card.id);
+    const el = document.createElement('article');
+    el.className = `collect-card rarity-${card.rarity}${isUnlocked ? '' : ' locked'}`;
+    el.style.setProperty('--c1', card.c1);
+    el.style.setProperty('--c2', card.c2);
+
+    el.innerHTML = `
+      <div class="card-inner">
+        <div class="card-meta-top">
+          <span class="card-num">${card.num}</span>
+          <span class="rarity-tag">${card.rarityLabel}</span>
+        </div>
+        <div class="card-art-frame">
+          <img src="${card.art}" alt="${isUnlocked ? card.name : 'Card bloqueado'}" loading="lazy" />
+          ${
+            isUnlocked
+              ? ''
+              : '<div class="lock-badge"><span class="lock-icon">🔒</span><span class="lock-hint">Bloqueado</span></div>'
+          }
+        </div>
+        <h3 class="card-title">${isUnlocked ? card.name : '???'}</h3>
+        <p class="card-unlock-desc">${card.unlockText}</p>
+      </div>
+    `;
+
+    el.addEventListener('click', () => {
+      sound.ensureContext();
+      if (!isUnlocked) {
+        sound.playEmptyPower();
+        el.classList.remove('shake');
+        void el.offsetWidth;
+        el.classList.add('shake');
+        sound.speak(`Para ganhar este card: ${card.unlockText}`);
+        return;
+      }
+      sound.playClick();
+      openCardInspector(card);
+    });
+
+    grid.appendChild(el);
+  });
+}
+
+function openCardInspector(card) {
+  state.inspectedCard = card;
+  const flipInner = document.getElementById('card-flip-inner');
+  flipInner.classList.remove('flipped');
+
+  const front = document.getElementById('card-modal-front');
+  front.className = `flip-face flip-front rarity-${card.rarity}`;
+  front.style.setProperty('--c1', card.c1);
+  front.style.setProperty('--c2', card.c2);
+
+  document.getElementById('card-modal-num').textContent = card.num;
+  document.getElementById('card-modal-rarity').textContent = card.rarityLabel;
+  document.getElementById('card-modal-img').src = card.art;
+  document.getElementById('card-modal-title').textContent = card.name;
+  document.getElementById('card-modal-short').textContent = card.unlockText;
+  document.getElementById('card-modal-emoji').textContent = card.emoji;
+  document.getElementById('card-modal-back-title').textContent = card.name;
+  document.getElementById('card-modal-lore').textContent = card.lore;
+  document.getElementById('card-modal-mission').textContent = `🏆 Conquista: ${card.unlockText}`;
+
+  overlayCard.classList.remove('hidden');
+}
+
+function closeCardInspector() {
+  overlayCard.classList.add('hidden');
+  sound.stopSpeech();
+}
+
+document.getElementById('btn-cards').addEventListener('click', () => {
+  sound.ensureContext();
+  sound.playClick();
+  openCardsAlbum();
+});
+
+document.getElementById('btn-cards-back').addEventListener('click', () => {
+  sound.playClick();
+  sound.stopSpeech();
+  showScreen('title');
+});
+
+document.querySelectorAll('#cards-filter-bar .btn-filter').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    sound.playClick();
+    document.querySelectorAll('#cards-filter-bar .btn-filter').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.cardsFilter = btn.dataset.filter;
+    renderCardsGrid();
+  });
+});
+
+document.getElementById('card-flip-scene').addEventListener('click', () => {
+  sound.playClick();
+  document.getElementById('card-flip-inner').classList.toggle('flipped');
+});
+
+document.getElementById('btn-card-flip').addEventListener('click', () => {
+  sound.playClick();
+  document.getElementById('card-flip-inner').classList.toggle('flipped');
+});
+
+document.getElementById('btn-card-speak').addEventListener('click', () => {
+  if (!state.inspectedCard) return;
+  sound.ensureContext();
+  sound.speak(`${state.inspectedCard.name}! ${state.inspectedCard.lore}`);
+});
+
+document.getElementById('btn-card-close').addEventListener('click', () => {
+  sound.playClick();
+  closeCardInspector();
+});
+
+overlayCard.addEventListener('click', (e) => {
+  if (e.target === overlayCard) closeCardInspector();
+});
+
+syncCardsCountUI();
 
 // --- NAVIGATION LISTENERS ---
 document.getElementById('btn-play').addEventListener('click', () => {

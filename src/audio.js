@@ -129,6 +129,14 @@ class SoundManager {
     });
   }
 
+  playCardUnlock() {
+    // Sparkling celebratory chime when earning a collectible card!
+    const notes = [659.25, 783.99, 987.77, 1318.51];
+    notes.forEach((n, i) => {
+      this.playTone(n, i === notes.length - 1 ? 0.36 : 0.14, 'triangle', 0.16, null, i * 0.08);
+    });
+  }
+
   startMusic() {
     if (this.musicTimer) return;
     const notes = [
