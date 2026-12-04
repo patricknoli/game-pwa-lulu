@@ -394,7 +394,7 @@ function handleLevelComplete(result) {
 
   const nextBtn = document.getElementById('btn-win-next');
   if (result.isTutorial) {
-    nextBtn.textContent = '🚀 Ir para a Fase 1! ➜';
+    nextBtn.textContent = '📖 Começar Aventura (Fase 1)! ➜';
   } else {
     nextBtn.textContent =
       state.currentLevelIndex < LEVELS.length - 1 ? '📖 Próxima Historinha ➜' : '🎉 Ver Final Feliz! ➜';
@@ -407,8 +407,18 @@ function handleLevelComplete(result) {
 document.getElementById('btn-play').addEventListener('click', () => {
   sound.ensureContext();
   sound.playClick();
-  state.currentLevelIndex = 0;
-  openStory('intro', () => openCharacterSelect());
+  const tutorialDone = state.progress.completedLevels.includes(0);
+  if (!tutorialDone) {
+    // First time clicking "Jogar Aventura": jump straight into the guided tutorial!
+    state.currentLevelIndex = 0;
+    state.selectedGirl = 'lulu';
+    state.selectedPet = 'mackenzie';
+    startCurrentLevel();
+  } else {
+    // Already completed tutorial: start adventure from Story 1 -> Phase 1!
+    state.currentLevelIndex = 1;
+    openStory('intro', () => openCharacterSelect());
+  }
 });
 
 document.getElementById('btn-levels').addEventListener('click', () => {
@@ -463,11 +473,14 @@ document.getElementById('btn-win-next').addEventListener('click', () => {
     openStory('finale', () => {
       showScreen('title');
     });
+  } else if (lvl.isTutorial) {
+    // After completing tutorial -> start Story 1 ("A Bússola Brilhante") then Phase 1!
+    state.currentLevelIndex = 1;
+    openStory('intro', () => openCharacterSelect());
   } else if (lvl.storyAfter) {
     state.currentLevelIndex += 1;
     openStory(lvl.storyAfter, () => openCharacterSelect());
   } else {
-    // Coming out of Tutorial -> straight into Phase 1 character select!
     state.currentLevelIndex += 1;
     openCharacterSelect();
   }
