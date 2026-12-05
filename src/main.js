@@ -688,6 +688,12 @@ document.getElementById('btn-game-home').addEventListener('click', () => {
   showScreen('title');
 });
 
+document.getElementById('btn-win-home').addEventListener('click', () => {
+  sound.playClick();
+  overlayWin.classList.add('hidden');
+  showScreen('title');
+});
+
 document.getElementById('btn-win-replay').addEventListener('click', () => {
   sound.playClick();
   startCurrentLevel();
