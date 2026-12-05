@@ -32,7 +32,11 @@ const ART_MANIFEST = {
     forest: './assets/backgrounds/bg-forest.jpg',
     crystal: './assets/backgrounds/bg-crystal.jpg',
     canopy: './assets/backgrounds/bg-canopy.jpg',
-    temple: './assets/backgrounds/bg-temple.jpg'
+    temple: './assets/backgrounds/bg-temple.jpg',
+    beach: './assets/backgrounds/bg-beach.jpg',
+    snow: './assets/backgrounds/bg-snow.jpg',
+    mushroom: './assets/backgrounds/bg-mushroom.jpg',
+    rainbow: './assets/backgrounds/bg-rainbow.jpg'
   }
 };
 
@@ -213,6 +217,52 @@ function getTexturePattern(ctx, kind) {
     t.arc(46, 30, 12, 0, Math.PI * 2);
     t.arc(16, 64, 10, 0, Math.PI * 2);
     t.fill();
+  } else if (kind === 'sand') {
+    t.fillStyle = '#eab668';
+    t.fillRect(0, 0, 96, 96);
+    const grains = [
+      [16, 20, 14, 7, '#f6d186'],
+      [62, 18, 16, 8, '#d99b4e'],
+      [40, 52, 18, 9, '#f8dc9b'],
+      [78, 66, 12, 7, '#d49448'],
+      [22, 78, 15, 8, '#f6d186']
+    ];
+    for (const [sx, sy, rx, ry, col] of grains) {
+      t.fillStyle = col;
+      t.beginPath();
+      t.ellipse(sx, sy, rx, ry, 0.1, 0, Math.PI * 2);
+      t.fill();
+    }
+  } else if (kind === 'snow') {
+    t.fillStyle = '#93c5fd';
+    t.fillRect(0, 0, 96, 96);
+    t.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    t.beginPath();
+    t.moveTo(0, 0); t.lineTo(52, 18); t.lineTo(20, 62); t.closePath(); t.fill();
+    t.beginPath();
+    t.moveTo(52, 18); t.lineTo(96, 0); t.lineTo(96, 56); t.lineTo(66, 86); t.closePath(); t.fill();
+  } else if (kind === 'mushroomGround') {
+    t.fillStyle = '#5b3b75';
+    t.fillRect(0, 0, 96, 96);
+    t.fillStyle = 'rgba(244, 114, 182, 0.22)';
+    t.beginPath();
+    t.arc(24, 28, 14, 0, Math.PI * 2);
+    t.arc(72, 64, 16, 0, Math.PI * 2);
+    t.fill();
+    t.fillStyle = 'rgba(94, 234, 212, 0.22)';
+    t.beginPath();
+    t.arc(68, 22, 10, 0, Math.PI * 2);
+    t.arc(28, 76, 12, 0, Math.PI * 2);
+    t.fill();
+  } else if (kind === 'rainbowCloud') {
+    t.fillStyle = '#fef3c7';
+    t.fillRect(0, 0, 96, 96);
+    t.fillStyle = 'rgba(255, 255, 255, 0.65)';
+    t.beginPath();
+    t.arc(24, 24, 22, 0, Math.PI * 2);
+    t.arc(72, 48, 24, 0, Math.PI * 2);
+    t.arc(32, 80, 20, 0, Math.PI * 2);
+    t.fill();
   }
 
   const pat = ctx.createPattern(tile, 'repeat');
@@ -257,6 +307,18 @@ export function drawBackground(ctx, width, height, cameraX, theme, time) {
     } else if (theme === 'canopy') {
       wash.addColorStop(0, 'rgba(254, 240, 138, 0.10)');
       wash.addColorStop(1, 'rgba(120, 53, 15, 0.20)');
+    } else if (theme === 'beach') {
+      wash.addColorStop(0, 'rgba(255, 255, 255, 0.05)');
+      wash.addColorStop(1, 'rgba(14, 116, 144, 0.16)');
+    } else if (theme === 'snow') {
+      wash.addColorStop(0, 'rgba(224, 242, 254, 0.08)');
+      wash.addColorStop(1, 'rgba(59, 130, 246, 0.16)');
+    } else if (theme === 'mushroom') {
+      wash.addColorStop(0, 'rgba(88, 28, 135, 0.14)');
+      wash.addColorStop(1, 'rgba(19, 78, 74, 0.22)');
+    } else if (theme === 'rainbow') {
+      wash.addColorStop(0, 'rgba(255, 255, 255, 0.06)');
+      wash.addColorStop(1, 'rgba(254, 240, 138, 0.14)');
     } else {
       wash.addColorStop(0, 'rgba(15, 23, 42, 0.26)');
       wash.addColorStop(1, 'rgba(19, 78, 74, 0.22)');
@@ -273,9 +335,9 @@ export function drawBackground(ctx, width, height, cameraX, theme, time) {
     ctx.fillRect(0, 0, width, height);
   }
 
-  // Animated sunbeams (Forest / Canopy) or twinkling stars & crescent moon (Temple / Crystal)
+  // Animated sunbeams (Forest / Canopy / Beach / Rainbow), falling snow (Snow), or twinkling stars (Temple / Crystal / Mushroom)
   ctx.save();
-  if (theme === 'forest' || theme === 'canopy') {
+  if (theme === 'forest' || theme === 'canopy' || theme === 'beach' || theme === 'rainbow') {
     ctx.globalCompositeOperation = 'screen';
     for (let i = 0; i < 4; i++) {
       const rx = ((i * 290 - cameraX * 0.14 + Math.sin(time * 0.4 + i) * 18) % (width + 240) + width + 240) % (width + 240) - 120;
@@ -289,6 +351,15 @@ export function drawBackground(ctx, width, height, cameraX, theme, time) {
       ctx.lineTo(rx + 170, height * 0.88);
       ctx.lineTo(rx + 60, height * 0.88);
       ctx.closePath();
+      ctx.fill();
+    }
+  } else if (theme === 'snow') {
+    for (let i = 0; i < 42; i++) {
+      const sx = ((i * 83 - cameraX * 0.2 + Math.sin(time * 1.4 + i) * 18) % width + width) % width;
+      const sy = ((i * 47 + time * (32 + (i % 3) * 12)) % height + height) % height;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.beginPath();
+      ctx.arc(sx, sy, (i % 3) + 2, 0, Math.PI * 2);
       ctx.fill();
     }
   } else {
@@ -371,7 +442,13 @@ export function drawPlatform(ctx, p, time) {
     crystalShelf: { tex: 'crystal', topA: '#d8b4fe', topB: '#9333ea', rim: '#faf5ff', foliage: false },
     canopy: { tex: 'wood', topA: '#57b857', topB: '#2f8545', rim: '#bbf7d0', foliage: true },
     temple: { tex: 'temple', topA: '#38b2ac', topB: '#1d7a74', rim: '#99f6e4', foliage: true },
-    templeShelf: { tex: 'temple', topA: '#fbbf24', topB: '#b45309', rim: '#fef3c7', foliage: false }
+    templeShelf: { tex: 'temple', topA: '#fbbf24', topB: '#b45309', rim: '#fef3c7', foliage: false },
+    sand: { tex: 'sand', topA: '#fde68a', topB: '#f59e0b', rim: '#fffbeb', foliage: false },
+    snow: { tex: 'snow', topA: '#ffffff', topB: '#dbeafe', rim: '#ffffff', foliage: false },
+    iceShelf: { tex: 'snow', topA: '#bae6fd', topB: '#38bdf8', rim: '#f0f9ff', foliage: false },
+    mushroomGround: { tex: 'mushroomGround', topA: '#34d399', topB: '#0d9488', rim: '#a7f3d0', foliage: true },
+    mushroomCap: { tex: 'mushroomGround', topA: '#f472b6', topB: '#db2777', rim: '#fbcfe8', foliage: false },
+    rainbowCloud: { tex: 'rainbowCloud', topA: '#f9a8d4', topB: '#c084fc', rim: '#fef08a', foliage: false }
   };
   const cfg = configs[style] || configs.grass;
 
@@ -926,38 +1003,78 @@ export function drawGoal(ctx, goal, time) {
   ctx.fill();
   ctx.stroke();
 
-  // Radiant golden light halo
-  const halo = ctx.createRadialGradient(cx, cy + bob, 6, cx, cy + bob, 68);
-  halo.addColorStop(0, 'rgba(254, 249, 195, 0.96)');
-  halo.addColorStop(0.5, 'rgba(250, 204, 21, 0.48)');
-  halo.addColorStop(1, 'rgba(250, 204, 21, 0)');
-  ctx.fillStyle = halo;
-  ctx.beginPath();
-  ctx.arc(cx, cy + bob, 68, 0, Math.PI * 2);
-  ctx.fill();
+  if (goal.kind === 'rainbowCrystal') {
+    // Radiant Rainbow Crystal for Parte 2 (Phases 5 to 8)!
+    const halo = ctx.createRadialGradient(cx, cy + bob, 6, cx, cy + bob, 72);
+    halo.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+    halo.addColorStop(0.45, 'rgba(244, 114, 182, 0.5)');
+    halo.addColorStop(0.75, 'rgba(56, 189, 248, 0.28)');
+    halo.addColorStop(1, 'rgba(168, 85, 247, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(cx, cy + bob, 72, 0, Math.PI * 2);
+    ctx.fill();
 
-  // Magical Seed of Light!
-  const seedGrad = ctx.createRadialGradient(cx - 4, cy - 6 + bob, 3, cx, cy + bob, 28);
-  seedGrad.addColorStop(0, '#ffffff');
-  seedGrad.addColorStop(0.45, '#fef08a');
-  seedGrad.addColorStop(1, '#f59e0b');
-  ctx.fillStyle = seedGrad;
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 2.6;
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - 26 + bob);
-  ctx.bezierCurveTo(cx + 22, cy - 4 + bob, cx + 18, cy + 22 + bob, cx, cy + 26 + bob);
-  ctx.bezierCurveTo(cx - 18, cy + 22 + bob, cx - 22, cy - 4 + bob, cx, cy - 26 + bob);
-  ctx.fill();
-  ctx.stroke();
+    const cg = ctx.createLinearGradient(cx - 20, cy - 28 + bob, cx + 20, cy + 28 + bob);
+    cg.addColorStop(0, '#fde047');
+    cg.addColorStop(0.35, '#f472b6');
+    cg.addColorStop(0.7, '#38bdf8');
+    cg.addColorStop(1, '#a855f7');
+    ctx.fillStyle = cg;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 30 + bob);
+    ctx.lineTo(cx + 22, cy - 2 + bob);
+    ctx.lineTo(cx, cy + 28 + bob);
+    ctx.lineTo(cx - 22, cy - 2 + bob);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
 
-  // Sprout leaves
-  ctx.fillStyle = '#4ade80';
-  ctx.beginPath();
-  ctx.ellipse(cx + 8, cy - 26 + bob, 9, 4.5, -0.5, 0, Math.PI * 2);
-  ctx.ellipse(cx - 7, cy - 25 + bob, 8, 4, 0.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
+    // Inner crystal facet gleam
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.48)';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 26 + bob);
+    ctx.lineTo(cx + 9, cy - 2 + bob);
+    ctx.lineTo(cx, cy + 16 + bob);
+    ctx.lineTo(cx - 8, cy - 2 + bob);
+    ctx.closePath();
+    ctx.fill();
+  } else {
+    // Radiant golden light halo + Seed of Light (Tutorial & Phases 1 to 4)
+    const halo = ctx.createRadialGradient(cx, cy + bob, 6, cx, cy + bob, 68);
+    halo.addColorStop(0, 'rgba(254, 249, 195, 0.96)');
+    halo.addColorStop(0.5, 'rgba(250, 204, 21, 0.48)');
+    halo.addColorStop(1, 'rgba(250, 204, 21, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(cx, cy + bob, 68, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Magical Seed of Light!
+    const seedGrad = ctx.createRadialGradient(cx - 4, cy - 6 + bob, 3, cx, cy + bob, 28);
+    seedGrad.addColorStop(0, '#ffffff');
+    seedGrad.addColorStop(0.45, '#fef08a');
+    seedGrad.addColorStop(1, '#f59e0b');
+    ctx.fillStyle = seedGrad;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 26 + bob);
+    ctx.bezierCurveTo(cx + 22, cy - 4 + bob, cx + 18, cy + 22 + bob, cx, cy + 26 + bob);
+    ctx.bezierCurveTo(cx - 18, cy + 22 + bob, cx - 22, cy - 4 + bob, cx, cy - 26 + bob);
+    ctx.fill();
+    ctx.stroke();
+
+    // Sprout leaves
+    ctx.fillStyle = '#4ade80';
+    ctx.beginPath();
+    ctx.ellipse(cx + 8, cy - 26 + bob, 9, 4.5, -0.5, 0, Math.PI * 2);
+    ctx.ellipse(cx - 7, cy - 25 + bob, 8, 4, 0.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
 
   ctx.restore();
 }

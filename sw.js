@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lulu-mundo-selvagem-v13';
+const CACHE_NAME = 'lulu-mundo-selvagem-v14';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -31,6 +31,8 @@ const ASSETS_TO_CACHE = [
   './assets/cards/explorador-iniciante.jpg',
   './assets/cards/festa-dos-morangos.jpg',
   './assets/cards/guardiao-da-luz.jpg',
+  './assets/cards/explorador-terras.jpg',
+  './assets/cards/mestre-arco-iris.jpg',
   './assets/sprites/lulu.png',
   './assets/sprites/lulu-body.png',
   './assets/sprites/lulu-leg-back.png',
@@ -54,7 +56,11 @@ const ASSETS_TO_CACHE = [
   './assets/backgrounds/bg-forest.jpg',
   './assets/backgrounds/bg-crystal.jpg',
   './assets/backgrounds/bg-canopy.jpg',
-  './assets/backgrounds/bg-temple.jpg'
+  './assets/backgrounds/bg-temple.jpg',
+  './assets/backgrounds/bg-beach.jpg',
+  './assets/backgrounds/bg-snow.jpg',
+  './assets/backgrounds/bg-mushroom.jpg',
+  './assets/backgrounds/bg-rainbow.jpg'
 ];
 
 self.addEventListener('install', (event) => {

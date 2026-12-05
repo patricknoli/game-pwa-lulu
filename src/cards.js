@@ -146,8 +146,36 @@ export const CARDS = [
     c1: '#14b8a6',
     c2: '#f59e0b',
     art: './assets/cards/guardiao-da-luz.jpg',
-    unlockText: 'Conclua todas as 4 fases e acenda a Grande Árvore.',
-    lore: 'As Sementes de Luz voltaram para a Grande Árvore! Você é oficialmente Guardião do Mundo Selvagem!'
+    unlockText: 'Conclua as 4 fases da Parte 1 e acenda a Grande Árvore.',
+    lore: 'As 4 Sementes de Luz voltaram para a Grande Árvore! Você é oficialmente Guardião do Mundo Selvagem!'
+  },
+  {
+    id: 'explorador_terras',
+    num: '#11',
+    name: 'Explorador(a) das 4 Terras',
+    category: 'extra',
+    rarity: 'rare',
+    rarityLabel: '✨ Raro',
+    emoji: '🏖️🌈',
+    c1: '#06b6d4',
+    c2: '#f472b6',
+    art: './assets/cards/explorador-terras.jpg',
+    unlockText: 'Conclua qualquer fase da Parte 2 (Fases 5 a 8).',
+    lore: 'Depois de atravessar o Portal do Arco-Íris, você explorou praias brilhantes, montanhas nevadas e jardins encantados!'
+  },
+  {
+    id: 'mestre_arco_iris',
+    num: '#12',
+    name: 'Mestre do Arco-Íris',
+    category: 'extra',
+    rarity: 'legendary',
+    rarityLabel: '👑 Lendário',
+    emoji: '🏰🌈',
+    c1: '#f59e0b',
+    c2: '#8b5cf6',
+    art: './assets/cards/mestre-arco-iris.jpg',
+    unlockText: 'Conclua todas as 8 fases da aventura completa!',
+    lore: 'Lulu, Lala, Mackenzie e Baco brilharam no Castelo nas Nuvens! Você completou toda a jornada do Mundo Selvagem!'
   }
 ];
 

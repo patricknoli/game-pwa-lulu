@@ -246,7 +246,7 @@ export const LEVELS = [
     name: 'Templo da Cachoeira Estrelada',
     subtitle: 'Fase 4 • Noite Mágica',
     theme: 'temple',
-    storyAfter: 'finale',
+    storyAfter: 'after4',
     width: 3300,
     spawn: { x: 90, y: 390 },
     goal: { x: 3100, y: 372, label: 'Grande Árvore de Luz' },
@@ -293,6 +293,229 @@ export const LEVELS = [
       { x: 2864, y: 190, kind: 'star' },
       { x: 2864, y: 405, kind: 'star' },
       { x: 2990, y: 405, kind: 'star' }
+    ]
+  },
+
+  {
+    id: 5,
+    part: 2,
+    name: 'Praia das Conchas Brilhantes',
+    subtitle: 'Fase 5 • Sol e Mar Turquesa',
+    theme: 'beach',
+    storyAfter: 'after5',
+    width: 3160,
+    spawn: { x: 90, y: 390 },
+    goal: { x: 2970, y: 372, kind: 'rainbowCrystal', label: '1º Cristal do Arco-Íris' },
+    platforms: [
+      { x: 0, y: 460, w: 660, h: 120, style: 'sand' },
+      { x: 280, y: 380, w: 155, h: 28, style: 'wood' },
+      { x: 740, y: 460, w: 940, h: 120, style: 'sand' },
+      { x: 890, y: 330, w: 165, h: 28, style: 'wood' },
+      { x: 1790, y: 460, w: 560, h: 120, style: 'sand' },
+      { x: 1920, y: 360, w: 155, h: 28, style: 'wood' },
+      { x: 2440, y: 460, w: 720, h: 120, style: 'sand' }
+    ],
+    breakables: [
+      { id: 'f5_b1', x: 1050, y: 310, w: 68, h: 150, kind: 'rock', hint: 'girl' },
+      { id: 'f5_b2', x: 2150, y: 310, w: 68, h: 150, kind: 'log', hint: 'girl' }
+    ],
+    tallWalls: [
+      { id: 'f5_w1', x: 1360, y: 245, w: 86, h: 215, kind: 'stone', hint: 'pet' },
+      { id: 'f5_w2', x: 2640, y: 245, w: 86, h: 215, kind: 'tree', hint: 'pet' }
+    ],
+    springs: [
+      { x: 600, y: 432, w: 46, h: 28, kind: 'mushroom', active: true },
+      { x: 910, y: 432, w: 46, h: 28, kind: 'sonicFlower', active: false },
+      { x: 2295, y: 432, w: 46, h: 28, kind: 'mushroom', active: true }
+    ],
+    movingPlatforms: [
+      { x: 1690, y: 400, w: 100, h: 24, axis: 'y', min: 345, max: 430, speed: 62, style: 'wood' }
+    ],
+    critters: [
+      { x: 1960, y: 422, w: 48, h: 38, kind: 'beetle', patrolMin: 1860, patrolMax: 2070 }
+    ],
+    collectibles: [
+      { x: 355, y: 335, kind: 'berry' },
+      { x: 690, y: 330, kind: 'star' },
+      { x: 970, y: 285, kind: 'star' },
+      { x: 1210, y: 410, kind: 'berry' },
+      { x: 1403, y: 195, kind: 'star' },
+      { x: 1403, y: 405, kind: 'star' },
+      { x: 1740, y: 320, kind: 'berry' },
+      { x: 1995, y: 315, kind: 'star' },
+      { x: 2375, y: 335, kind: 'berry' },
+      { x: 2683, y: 195, kind: 'star' },
+      { x: 2683, y: 405, kind: 'star' },
+      { x: 2850, y: 410, kind: 'berry' }
+    ]
+  },
+
+  {
+    id: 6,
+    part: 2,
+    name: 'Montanha de Neve Fofinha',
+    subtitle: 'Fase 6 • Flocos Mágicos',
+    theme: 'snow',
+    storyAfter: 'after6',
+    width: 3240,
+    spawn: { x: 90, y: 390 },
+    goal: { x: 3040, y: 372, kind: 'rainbowCrystal', label: '2º Cristal do Arco-Íris' },
+    platforms: [
+      { x: 0, y: 460, w: 680, h: 120, style: 'snow' },
+      { x: 300, y: 375, w: 155, h: 28, style: 'iceShelf' },
+      { x: 780, y: 460, w: 900, h: 120, style: 'snow' },
+      { x: 930, y: 325, w: 165, h: 28, style: 'iceShelf' },
+      { x: 1800, y: 460, w: 560, h: 120, style: 'snow' },
+      { x: 1940, y: 350, w: 155, h: 28, style: 'iceShelf' },
+      { x: 2460, y: 460, w: 780, h: 120, style: 'snow' }
+    ],
+    breakables: [
+      { id: 'f6_b1', x: 1090, y: 310, w: 70, h: 150, kind: 'crystal', hint: 'girl' },
+      { id: 'f6_b2', x: 2180, y: 310, w: 70, h: 150, kind: 'crystal', hint: 'girl' }
+    ],
+    tallWalls: [
+      { id: 'f6_w1', x: 1380, y: 242, w: 86, h: 218, kind: 'crystalWall', hint: 'pet' },
+      { id: 'f6_w2', x: 2660, y: 242, w: 86, h: 218, kind: 'crystalWall', hint: 'pet' }
+    ],
+    springs: [
+      { x: 615, y: 432, w: 46, h: 28, kind: 'mushroom', active: true },
+      { x: 950, y: 432, w: 46, h: 28, kind: 'sonicFlower', active: false },
+      { x: 1965, y: 432, w: 46, h: 28, kind: 'sonicFlower', active: false }
+    ],
+    movingPlatforms: [
+      { x: 1695, y: 410, w: 100, h: 24, axis: 'x', min: 1680, max: 1735, speed: 58, style: 'cloud' },
+      { x: 2365, y: 395, w: 96, h: 24, axis: 'y', min: 340, max: 435, speed: 62, style: 'iceShelf' }
+    ],
+    critters: [
+      { x: 860, y: 422, w: 48, h: 38, kind: 'frog', patrolMin: 810, patrolMax: 920 },
+      { x: 2050, y: 422, w: 48, h: 38, kind: 'beetle', patrolMin: 1990, patrolMax: 2130 }
+    ],
+    collectibles: [
+      { x: 375, y: 330, kind: 'star' },
+      { x: 720, y: 335, kind: 'berry' },
+      { x: 1010, y: 280, kind: 'star' },
+      { x: 1423, y: 190, kind: 'star' },
+      { x: 1423, y: 405, kind: 'star' },
+      { x: 1735, y: 350, kind: 'berry' },
+      { x: 2015, y: 305, kind: 'star' },
+      { x: 2310, y: 410, kind: 'berry' },
+      { x: 2410, y: 315, kind: 'star' },
+      { x: 2703, y: 190, kind: 'star' },
+      { x: 2703, y: 405, kind: 'star' },
+      { x: 2910, y: 410, kind: 'berry' }
+    ]
+  },
+
+  {
+    id: 7,
+    part: 2,
+    name: 'Jardim dos Cogumelos Gigantes',
+    subtitle: 'Fase 7 • Brilho Encantado',
+    theme: 'mushroom',
+    storyAfter: 'after7',
+    width: 3300,
+    spawn: { x: 90, y: 390 },
+    goal: { x: 3100, y: 372, kind: 'rainbowCrystal', label: '3º Cristal do Arco-Íris' },
+    platforms: [
+      { x: 0, y: 460, w: 690, h: 120, style: 'mushroomGround' },
+      { x: 280, y: 370, w: 155, h: 28, style: 'mushroomCap' },
+      { x: 500, y: 295, w: 150, h: 28, style: 'mushroomCap' },
+      { x: 800, y: 460, w: 920, h: 120, style: 'mushroomGround' },
+      { x: 940, y: 325, w: 165, h: 28, style: 'mushroomCap' },
+      { x: 1840, y: 460, w: 540, h: 120, style: 'mushroomGround' },
+      { x: 1950, y: 345, w: 160, h: 28, style: 'mushroomCap' },
+      { x: 2480, y: 460, w: 820, h: 120, style: 'mushroomGround' }
+    ],
+    breakables: [
+      { id: 'f7_b1', x: 1110, y: 310, w: 70, h: 150, kind: 'log', hint: 'girl' },
+      { id: 'f7_b2', x: 2200, y: 310, w: 70, h: 150, kind: 'rock', hint: 'girl' }
+    ],
+    tallWalls: [
+      { id: 'f7_w1', x: 1400, y: 245, w: 86, h: 215, kind: 'tree', hint: 'pet' },
+      { id: 'f7_w2', x: 2700, y: 245, w: 86, h: 215, kind: 'crystalWall', hint: 'pet' }
+    ],
+    springs: [
+      { x: 630, y: 432, w: 46, h: 28, kind: 'mushroom', active: true },
+      { x: 960, y: 432, w: 46, h: 28, kind: 'sonicFlower', active: false },
+      { x: 1660, y: 432, w: 46, h: 28, kind: 'mushroom', active: true },
+      { x: 2320, y: 432, w: 46, h: 28, kind: 'mushroom', active: true }
+    ],
+    movingPlatforms: [
+      { x: 1730, y: 380, w: 105, h: 24, axis: 'y', min: 325, max: 425, speed: 65, style: 'mushroomCap' }
+    ],
+    critters: [
+      { x: 880, y: 422, w: 48, h: 38, kind: 'frog', patrolMin: 825, patrolMax: 940 },
+      { x: 2060, y: 422, w: 48, h: 38, kind: 'frog', patrolMin: 1990, patrolMax: 2150 }
+    ],
+    collectibles: [
+      { x: 355, y: 325, kind: 'berry' },
+      { x: 575, y: 250, kind: 'star' },
+      { x: 740, y: 325, kind: 'berry' },
+      { x: 1020, y: 280, kind: 'star' },
+      { x: 1443, y: 195, kind: 'star' },
+      { x: 1443, y: 405, kind: 'star' },
+      { x: 1780, y: 300, kind: 'star' },
+      { x: 2030, y: 300, kind: 'star' },
+      { x: 2410, y: 320, kind: 'berry' },
+      { x: 2743, y: 195, kind: 'star' },
+      { x: 2743, y: 405, kind: 'star' },
+      { x: 2960, y: 410, kind: 'berry' }
+    ]
+  },
+
+  {
+    id: 8,
+    part: 2,
+    name: 'Castelo nas Nuvens do Arco-Íris',
+    subtitle: 'Fase 8 • Grande Final!',
+    theme: 'rainbow',
+    storyAfter: 'finale',
+    width: 3400,
+    spawn: { x: 90, y: 390 },
+    goal: { x: 3200, y: 372, kind: 'rainbowCrystal', label: '4º Cristal do Arco-Íris' },
+    platforms: [
+      { x: 0, y: 460, w: 700, h: 120, style: 'rainbowCloud' },
+      { x: 310, y: 375, w: 160, h: 28, style: 'cloud' },
+      { x: 820, y: 460, w: 920, h: 120, style: 'rainbowCloud' },
+      { x: 960, y: 325, w: 165, h: 28, style: 'cloud' },
+      { x: 1860, y: 460, w: 540, h: 120, style: 'rainbowCloud' },
+      { x: 1970, y: 345, w: 165, h: 28, style: 'cloud' },
+      { x: 2520, y: 460, w: 880, h: 120, style: 'rainbowCloud' }
+    ],
+    breakables: [
+      { id: 'f8_b1', x: 1130, y: 310, w: 72, h: 150, kind: 'crystal', hint: 'girl' },
+      { id: 'f8_b2', x: 2230, y: 310, w: 72, h: 150, kind: 'crystal', hint: 'girl' }
+    ],
+    tallWalls: [
+      { id: 'f8_w1', x: 1420, y: 242, w: 88, h: 218, kind: 'crystalWall', hint: 'pet' },
+      { id: 'f8_w2', x: 2760, y: 242, w: 88, h: 218, kind: 'templeWall', hint: 'pet' }
+    ],
+    springs: [
+      { x: 635, y: 432, w: 46, h: 28, kind: 'mushroom', active: true },
+      { x: 980, y: 432, w: 46, h: 28, kind: 'sonicFlower', active: false },
+      { x: 1990, y: 432, w: 46, h: 28, kind: 'sonicFlower', active: false }
+    ],
+    movingPlatforms: [
+      { x: 1750, y: 405, w: 105, h: 24, axis: 'y', min: 345, max: 430, speed: 65, style: 'cloud' },
+      { x: 2415, y: 410, w: 100, h: 24, axis: 'x', min: 2395, max: 2450, speed: 62, style: 'cloud' }
+    ],
+    critters: [
+      { x: 890, y: 422, w: 48, h: 38, kind: 'beetle', patrolMin: 835, patrolMax: 950 },
+      { x: 2090, y: 422, w: 48, h: 38, kind: 'frog', patrolMin: 2020, patrolMax: 2170 }
+    ],
+    collectibles: [
+      { x: 390, y: 330, kind: 'star' },
+      { x: 750, y: 325, kind: 'berry' },
+      { x: 1040, y: 280, kind: 'star' },
+      { x: 1464, y: 190, kind: 'star' },
+      { x: 1464, y: 405, kind: 'star' },
+      { x: 1800, y: 320, kind: 'star' },
+      { x: 2050, y: 300, kind: 'star' },
+      { x: 2345, y: 410, kind: 'berry' },
+      { x: 2455, y: 350, kind: 'star' },
+      { x: 2804, y: 190, kind: 'star' },
+      { x: 2804, y: 405, kind: 'star' },
+      { x: 3040, y: 405, kind: 'star' }
     ]
   }
 ];

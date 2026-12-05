@@ -189,7 +189,11 @@ function renderStorySlide() {
     crystal: './assets/backgrounds/bg-crystal.jpg',
     canopy: './assets/backgrounds/bg-canopy.jpg',
     temple: './assets/backgrounds/bg-temple.jpg',
-    finale: './assets/backgrounds/bg-forest.jpg'
+    beach: './assets/backgrounds/bg-beach.jpg',
+    snow: './assets/backgrounds/bg-snow.jpg',
+    mushroom: './assets/backgrounds/bg-mushroom.jpg',
+    rainbow: './assets/backgrounds/bg-rainbow.jpg',
+    finale: './assets/backgrounds/bg-rainbow.jpg'
   };
   document.getElementById('story-bg').style.backgroundImage =
     `url('${storyBgMap[story.bgTheme] || storyBgMap.forest}')`;
@@ -252,7 +256,7 @@ document.getElementById('btn-story-speak').addEventListener('click', () => {
 function openLevelSelect() {
   const grid = document.getElementById('level-grid');
   grid.innerHTML = '';
-  const emojis = ['🎓', '🍓', '💎', '🌳', '🌟'];
+  const emojis = ['🎓', '🍓', '💎', '🌳', '🌟', '🏖️', '❄️', '🍄', '🌈'];
 
   LEVELS.forEach((lvl, idx) => {
     const done = state.progress.completedLevels.includes(lvl.id);
@@ -414,6 +418,12 @@ function handleLevelComplete(result) {
     if ([1, 2, 3, 4].every((id) => state.progress.completedLevels.includes(id))) {
       unlockCard('guardiao_da_luz');
     }
+    if (result.levelId >= 5) {
+      unlockCard('explorador_terras');
+    }
+    if ([1, 2, 3, 4, 5, 6, 7, 8].every((id) => state.progress.completedLevels.includes(id))) {
+      unlockCard('mestre_arco_iris');
+    }
   }
   saveProgress(state.progress);
 
@@ -433,8 +443,9 @@ function handleLevelComplete(result) {
       `Muito bem! Você aprendeu a andar, pular e usar os poderes de ${girl.name} e ${pet.name}!`;
   } else {
     winHeading.textContent = 'Ebaaa! Fase Concluída!';
+    const prize = result.levelId >= 5 ? 'o Cristal do Arco-Íris' : 'a Semente de Luz';
     document.getElementById('win-summary').textContent =
-      `${girl.name} e ${pet.name} coletaram ${result.score} frutinhas e estrelas e salvaram a Semente de Luz!`;
+      `${girl.name} e ${pet.name} coletaram ${result.score} frutinhas e estrelas e salvaram ${prize}!`;
   }
   document.getElementById('win-girl-img').src = girl.portrait;
   document.getElementById('win-pet-img').src = pet.portrait;

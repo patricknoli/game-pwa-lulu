@@ -99,30 +99,127 @@ export const STORIES = {
     ]
   },
 
-  finale: {
-    chapter: 'Final Feliz!',
-    title: 'A Festa do Mundo Selvagem',
-    bgTheme: 'finale',
+  after4: {
+    chapter: 'Parte 2 • Capítulo 5',
+    title: 'O Portal do Arco-Íris!',
+    bgTheme: 'beach',
     slides: [
       {
         speaker: 'Lulu',
         portrait: 'lulu_wild',
-        text: 'CONSEGUIMOS!! As 4 Sementes de Luz acenderam a Grande Árvore do Mundo Selvagem!'
+        text: 'CONSEGUIMOS!! As 4 Sementes de Luz acenderam a Grande Árvore! Mas olhem para o céu — um arco-íris gigante se abriu!'
       },
       {
         speaker: 'Lala',
         portrait: 'lala',
-        text: 'Olhem os passarinhos, a raposinha e os esquilos dançando de alegria! Essa foi a melhor aventura de todas!'
+        text: 'Uaaau! A Grande Árvore abriu passagem para 4 novas terras mágicas! E o vento levou os 4 Cristais do Arco-Íris para lá!'
       },
       {
         speaker: 'Mackenzie',
         portrait: 'mackenzie',
-        text: 'Au-au! Você mandou super bem ajudando a gente com cada poder especial!'
+        text: 'Au-au! Estou sentindo cheirinho de mar! A primeira parada é a Praia das Conchas Brilhantes!'
       },
       {
         speaker: 'Baco',
         portrait: 'baco',
-        text: 'Miau! Agora você é oficialmente um(a) Explorador(a) do Mundo Selvagem! Quer jogar de novo com outra dupla?'
+        text: 'Miau! Só não quero molhar minhas patinhas! Escolha a dupla para continuar nossa grande aventura!'
+      }
+    ]
+  },
+
+  after5: {
+    chapter: 'Parte 2 • Capítulo 6',
+    title: 'Pistas na Neve Fofinha',
+    bgTheme: 'snow',
+    slides: [
+      {
+        speaker: 'Lala',
+        portrait: 'lala',
+        text: 'Ebaaa! Pegamos o primeiro Cristal do Arco-Íris na Praia das Conchas! Que brisa gostosa!'
+      },
+      {
+        speaker: 'Baco',
+        portrait: 'baco',
+        text: 'Miau! Brrr! Olhem ali na frente — o próximo cristal foi parar lá no alto da Montanha de Neve Fofinha!'
+      },
+      {
+        speaker: 'Lulu',
+        portrait: 'lulu',
+        text: 'A neve parece algodão-doce! Vamos pular pelos blocos de gelo e encontrar o segundo Cristal do Arco-Íris!'
+      }
+    ]
+  },
+
+  after6: {
+    chapter: 'Parte 2 • Capítulo 7',
+    title: 'Os Cogumelos Saltitantes',
+    bgTheme: 'mushroom',
+    slides: [
+      {
+        speaker: 'Mackenzie',
+        portrait: 'mackenzie',
+        text: 'Au-au! Brincar na neve foi demais! Dois Cristais do Arco-Íris já estão brilhando na mochila da Lulu!'
+      },
+      {
+        speaker: 'Lulu',
+        portrait: 'lulu',
+        text: 'Agora a bússola está apontando para o Jardim dos Cogumelos Gigantes! Eles brilham no escuro e são super macios!'
+      },
+      {
+        speaker: 'Lala',
+        portrait: 'lala',
+        text: 'Vamos pular de cogumelo em cogumelo e cantar bem alto até achar o terceiro cristal!'
+      }
+    ]
+  },
+
+  after7: {
+    chapter: 'Parte 2 • Capítulo 8',
+    title: 'O Castelo nas Nuvens!',
+    bgTheme: 'rainbow',
+    slides: [
+      {
+        speaker: 'Baco',
+        portrait: 'baco',
+        text: 'Miau! Só falta o último Cristal do Arco-Íris! Olhem lá em cima: é o Castelo nas Nuvens!'
+      },
+      {
+        speaker: 'Lulu',
+        portrait: 'lulu_wild',
+        text: 'Que lugar mágico! Se levarmos o último cristal até o Castelo nas Nuvens, todo o Mundo Selvagem vai ganhar um arco-íris eterno!'
+      },
+      {
+        speaker: 'Mackenzie',
+        portrait: 'mackenzie',
+        text: 'Au-au! É a missão final da nossa turma! Escolha sua dupla favorita e vamos voar sobre as nuvens!'
+      }
+    ]
+  },
+
+  finale: {
+    chapter: 'Grande Final Feliz!',
+    title: 'A Festa do Arco-Íris',
+    bgTheme: 'rainbow',
+    slides: [
+      {
+        speaker: 'Lulu',
+        portrait: 'lulu_wild',
+        text: 'CONSEGUIMOS!! A Grande Árvore e o Castelo nas Nuvens estão brilhando juntos sob o maior arco-íris do mundo!'
+      },
+      {
+        speaker: 'Lala',
+        portrait: 'lala',
+        text: 'Passamos pela floresta, caverna, árvores gigantes, cachoeira, praia, neve, cogumelos e nuvens! Que aventura inesquecível!'
+      },
+      {
+        speaker: 'Mackenzie',
+        portrait: 'mackenzie',
+        text: 'Au-au! Você mandou super bem em todas as 8 fases ajudando a gente com cada poder especial!'
+      },
+      {
+        speaker: 'Baco',
+        portrait: 'baco',
+        text: 'Miau! Parabéns, Mestre do Arco-Íris! Agora dá para explorar a Coleção de Cards ou rejogar qualquer fase com outra dupla!'
       }
     ]
   }
