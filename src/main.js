@@ -162,6 +162,9 @@ function showScreen(name) {
   Object.entries(screens).forEach(([k, el]) => {
     el.classList.toggle('active', k === name);
   });
+  if (name === 'title') {
+    syncPlayButtonLabel();
+  }
   if (name !== 'game') {
     engine.stop();
     clearTutorialUI();
@@ -642,23 +645,53 @@ overlayCard.addEventListener('click', (e) => {
   if (e.target === overlayCard) closeCardInspector();
 });
 
+function getNextAdventureStep() {
+  const completed = state.progress.completedLevels;
+  const hasPlayedAnyPhase = completed.some((id) => id >= 1);
+  const tutorialDone = completed.includes(0);
+
+  if (!tutorialDone && !hasPlayedAnyPhase) {
+    return { levelIndex: 0, storyKey: null, label: '▶ Jogar Aventura' };
+  }
+
+  const nextIdx = LEVELS.findIndex((lvl) => !lvl.isTutorial && !completed.includes(lvl.id));
+  if (nextIdx === -1) {
+    // All 8 phases completed -> restart adventure from Phase 1
+    return { levelIndex: 1, storyKey: 'intro', label: '▶ Jogar Aventura' };
+  }
+
+  const nextLevel = LEVELS[nextIdx];
+  const prevLevel = LEVELS[nextIdx - 1];
+  const storyKey = nextIdx === 1 ? 'intro' : (prevLevel && prevLevel.storyAfter) || null;
+  const label = nextIdx === 1 ? '▶ Jogar Aventura' : `▶ Continuar • Fase ${nextLevel.id}`;
+  return { levelIndex: nextIdx, storyKey, label };
+}
+
+function syncPlayButtonLabel() {
+  const btn = document.getElementById('btn-play');
+  if (!btn) return;
+  btn.textContent = getNextAdventureStep().label;
+}
+
 syncCardsCountUI();
+syncPlayButtonLabel();
 
 // --- NAVIGATION LISTENERS ---
 document.getElementById('btn-play').addEventListener('click', () => {
   sound.ensureContext();
   sound.playClick();
-  const tutorialDone = state.progress.completedLevels.includes(0);
-  if (!tutorialDone) {
+  const next = getNextAdventureStep();
+  state.currentLevelIndex = next.levelIndex;
+
+  if (next.levelIndex === 0) {
     // First time clicking "Jogar Aventura": jump straight into the guided tutorial!
-    state.currentLevelIndex = 0;
     state.selectedGirl = 'lulu';
     state.selectedPet = 'mackenzie';
     startCurrentLevel();
+  } else if (next.storyKey) {
+    openStory(next.storyKey, () => openCharacterSelect());
   } else {
-    // Already completed tutorial: start adventure from Story 1 -> Phase 1!
-    state.currentLevelIndex = 1;
-    openStory('intro', () => openCharacterSelect());
+    openCharacterSelect();
   }
 });
 

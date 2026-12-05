@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lulu-mundo-selvagem-v14';
+const CACHE_NAME = 'lulu-mundo-selvagem-v15';
 
 const ASSETS_TO_CACHE = [
   './',
