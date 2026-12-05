@@ -89,6 +89,7 @@ export class PlatformerEngine {
       vy: 0,
       facing: 1,
       onGround: false,
+      ridingPlatform: null,
       coyoteTimer: 0,
       squashX: 1,
       squashY: 1,
@@ -243,6 +244,7 @@ export class PlatformerEngine {
       p.vy = -905;
       p.vx = p.facing * 270;
       p.onGround = false;
+      p.ridingPlatform = null;
       p.mackenzieBoostTimer = 1.05;
       p.squashX = 0.82;
       p.squashY = 1.24;
@@ -288,6 +290,7 @@ export class PlatformerEngine {
       p.bacoTargetX = targetX;
       p.bacoDuration = 0.65;
       p.bacoPhaseTimer = 0.65;
+      p.ridingPlatform = null;
       p.vy = 0;
 
       this.petHelper = {
@@ -365,7 +368,7 @@ export class PlatformerEngine {
     this.time += dt;
     const p = this.player;
 
-    // 1. Update moving platforms
+    // 1. Update moving platforms & smoothly carry player if riding one!
     for (const m of this.level.movingPlatforms) {
       m.prevX = m.x;
       m.prevY = m.y;
@@ -378,6 +381,13 @@ export class PlatformerEngine {
         if (m.y <= m.min) { m.y = m.min; m.dir = 1; }
         if (m.y >= m.max) { m.y = m.max; m.dir = -1; }
       }
+    }
+
+    if (p.ridingPlatform && !this.levelWon && p.bacoPhaseTimer <= 0) {
+      const m = p.ridingPlatform;
+      p.x += m.x - m.prevX;
+      p.y = m.y - p.h;
+      p.x = Math.max(10, Math.min(this.level.width - p.w - 10, p.x));
     }
 
     // 2. Update springs bounce animation
@@ -520,6 +530,7 @@ export class PlatformerEngine {
         const isWild = p.girlId === 'lulu' && p.wildCatTimer > 0;
         p.vy = isWild ? -735 : -565;
         p.onGround = false;
+        p.ridingPlatform = null;
         p.coyoteTimer = 0;
         this.jumpBufferTimer = 0;
         p.squashX = 0.85;
@@ -531,12 +542,16 @@ export class PlatformerEngine {
       // Gravity
       p.vy = Math.min(920, p.vy + GRAVITY * dt);
 
-      // Build active solid colliders
-      const solids = [
-        ...this.level.platforms,
-        ...this.level.movingPlatforms,
+      // Separate full 4-sided solids from one-way floating & moving platforms!
+      // Keeping moving/floating platforms one-way prevents horizontal side-snapping/teleporting bugs.
+      const fullSolids = [
+        ...this.level.platforms.filter((pl) => pl.h >= 100),
         ...this.level.tallWalls,
         ...this.level.breakables.filter((b) => !b.broken)
+      ];
+      const oneWayPlatforms = [
+        ...this.level.platforms.filter((pl) => pl.h < 100),
+        ...this.level.movingPlatforms
       ];
 
       // Wild Cat proximity break check BEFORE horizontal collision so Lulu smashes seamlessly!
@@ -553,10 +568,10 @@ export class PlatformerEngine {
         }
       }
 
-      // Horizontal move & collide
+      // Horizontal move & collide (only against full 4-sided solids!)
       p.x += p.vx * dt;
       p.x = Math.max(10, Math.min(this.level.width - p.w - 10, p.x));
-      for (const s of solids) {
+      for (const s of fullSolids) {
         if (s.broken) continue;
         if (rectsOverlap(p, s)) {
           if (p.vx > 0) p.x = s.x - p.w;
@@ -567,10 +582,13 @@ export class PlatformerEngine {
 
       // Vertical move & collide
       const wasOnGround = p.onGround;
+      const wasRiding = p.ridingPlatform;
+      const prevBottom = p.y + p.h;
       p.onGround = false;
+      p.ridingPlatform = null;
       p.y += p.vy * dt;
 
-      for (const s of solids) {
+      for (const s of fullSolids) {
         if (s.broken) continue;
         if (rectsOverlap(p, s)) {
           if (p.vy > 0) {
@@ -581,11 +599,6 @@ export class PlatformerEngine {
               p.squashX = 1.18;
               p.squashY = 0.85;
             }
-            // Carry player on moving platform
-            if (s.prevX !== undefined) {
-              p.x += s.x - s.prevX;
-              p.y += s.y - s.prevY;
-            }
             // Save safe checkpoint on ground platforms
             if (s.h >= 100) {
               p.lastSafePos = { x: p.x, y: p.y - 4 };
@@ -593,6 +606,29 @@ export class PlatformerEngine {
           } else if (p.vy < 0) {
             p.y = s.y + s.h;
             p.vy = 0;
+          }
+        }
+      }
+
+      // One-way top landing for floating shelves & moving platforms!
+      if (p.vy >= 0) {
+        for (const plat of oneWayPlatforms) {
+          const horizOverlap = p.x + p.w > plat.x + 2 && p.x < plat.x + plat.w - 2;
+          if (!horizOverlap) continue;
+          const platTopBefore = plat.prevY !== undefined ? plat.prevY : plat.y;
+          const crossedTop = prevBottom <= platTopBefore + 14 && p.y + p.h >= plat.y - (wasRiding === plat ? 6 : 0);
+          if (crossedTop) {
+            p.y = plat.y - p.h;
+            p.vy = 0;
+            p.onGround = true;
+            if (plat.prevX !== undefined) {
+              p.ridingPlatform = plat;
+            }
+            if (!wasOnGround) {
+              p.squashX = 1.18;
+              p.squashY = 0.85;
+            }
+            break;
           }
         }
       }
